@@ -1,10 +1,14 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Search, MoreVertical, Mail, Loader2 } from 'lucide-react'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Mail, Trash2, Users } from 'lucide-react'
+import { PageHeader } from '@/components/dashboard/page-header'
+import { SearchInput } from '@/components/dashboard/search-input'
+import { StatusBadge } from '@/components/dashboard/status-badge'
+import { EmptyState } from '@/components/dashboard/empty-state'
+import { DataCard, DataCardFooter, TableEmptyRow, TableRowsSkeleton } from '@/components/dashboard/data-card'
 import { useGetUsersQuery, useDeleteUserMutation } from '@/lib/reudx/fetchers/user/userApi'
 import { PaginationBar } from '@/components/share/PaginationBar'
 
@@ -38,101 +42,88 @@ export default function AdminUsersPage() {
   }
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold text-foreground">User Management</h1>
-        <p className="text-muted-foreground mt-2">Manage and verify user accounts</p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="User Management"
+        description="Manage and verify user accounts"
+        icon={Users}
+        badge={meta ? `${meta.total} total` : undefined}
+        actions={
+          <SearchInput
+            value={searchInput}
+            onChange={setSearchInput}
+            placeholder="Search users by name, email, phone…"
+          />
+        }
+      />
 
-      <Card className="p-6">
-        <div className="flex flex-col md:flex-row gap-4 items-start md:items-center">
-          <div className="relative flex-1 max-w-xs">
-            <Search className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
-            <Input
-              placeholder="Search users by name, email, phone…"
-              className="pl-10"
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-            />
-          </div>
-          {meta && (
-            <div className="text-sm text-muted-foreground ml-auto">
-              {meta.total} total
-            </div>
-          )}
-        </div>
-      </Card>
-
-      <Card className="p-6">
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-border">
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Name</th>
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Email</th>
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Phone</th>
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Role</th>
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Joined</th>
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {isLoading ? (
-                <tr>
-                  <td colSpan={6} className="py-12 text-center">
-                    <Loader2 className="h-6 w-6 animate-spin mx-auto text-muted-foreground" />
-                  </td>
-                </tr>
-              ) : users.length === 0 ? (
-                <tr>
-                  <td colSpan={6} className="py-12 text-center text-muted-foreground">
-                    {search ? `No matches for "${search}".` : 'No users found.'}
-                  </td>
-                </tr>
-              ) : (
-                users.map((user: any) => (
-                  <tr key={user.id} className="border-b border-border hover:bg-muted/50 transition-colors">
-                    <td className="py-4 px-4">
-                      <p className="font-semibold text-foreground">{user.name}</p>
-                    </td>
-                    <td className="py-4 px-4 text-muted-foreground text-sm">{user.email}</td>
-                    <td className="py-4 px-4 text-muted-foreground text-sm">{user.phone || '—'}</td>
-                    <td className="py-4 px-4 text-muted-foreground text-sm">{user.role}</td>
-                    <td className="py-4 px-4 text-muted-foreground text-sm">
-                      {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '—'}
-                    </td>
-                    <td className="py-4 px-4">
-                      <div className="flex items-center gap-2">
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          asChild
-                          className="text-primary hover:bg-primary/10"
-                        >
-                          <a href={`mailto:${user.email}`}>
-                            <Mail className="w-4 h-4" />
-                          </a>
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => handleDelete(user.id)}
-                          disabled={isDeleting}
-                          className="text-destructive hover:bg-destructive/10"
-                        >
-                          <MoreVertical className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+      <DataCard>
+        <Table className="min-w-[760px]">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Name</TableHead>
+              <TableHead>Email</TableHead>
+              <TableHead>Phone</TableHead>
+              <TableHead>Role</TableHead>
+              <TableHead>Joined</TableHead>
+              <TableHead className="text-right">Action</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {isLoading ? (
+              <TableRowsSkeleton columns={6} />
+            ) : users.length === 0 ? (
+              <TableEmptyRow colSpan={6}>
+                <EmptyState
+                  icon={Users}
+                  title="No users found."
+                  description={search ? `No matches for "${search}".` : undefined}
+                />
+              </TableEmptyRow>
+            ) : (
+              users.map((user: any) => (
+                <TableRow key={user.id}>
+                  <TableCell className="font-medium text-foreground">{user.name}</TableCell>
+                  <TableCell className="text-muted-foreground">{user.email}</TableCell>
+                  <TableCell className="text-muted-foreground">{user.phone || '—'}</TableCell>
+                  <TableCell>
+                    <StatusBadge status={user.role} tone={user.role === 'ADMIN' ? 'primary' : 'slate'} />
+                  </TableCell>
+                  <TableCell className="text-muted-foreground">
+                    {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '—'}
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center justify-end gap-1">
+                      <Button
+                        size="icon-sm"
+                        variant="ghost"
+                        asChild
+                        className="text-muted-foreground hover:bg-primary/10 hover:text-primary"
+                      >
+                        <a href={`mailto:${user.email}`} aria-label={`Email ${user.name}`}>
+                          <Mail className="size-4" />
+                        </a>
+                      </Button>
+                      <Button
+                        size="icon-sm"
+                        variant="ghost"
+                        onClick={() => handleDelete(user.id)}
+                        disabled={isDeleting}
+                        aria-label={`Delete ${user.name}`}
+                        className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                      >
+                        <Trash2 className="size-4" />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
+          </TableBody>
+        </Table>
 
         {meta && (
-          <div className="mt-4">
+          <DataCardFooter>
             <PaginationBar
               page={meta.page}
               totalPages={meta.totalPages}
@@ -140,9 +131,9 @@ export default function AdminUsersPage() {
               limit={meta.limit}
               onPageChange={setPage}
             />
-          </div>
+          </DataCardFooter>
         )}
-      </Card>
+      </DataCard>
     </div>
   )
 }

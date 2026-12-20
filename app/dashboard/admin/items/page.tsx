@@ -10,13 +10,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-} from '@/components/ui/dialog';
 import { useGetItemDonationsQuery, useUpdateItemDonationMutation } from '@/lib/reudx/fetchers/itemDonation.tsx/itemDonationApi';
 import {
   Select,
@@ -25,8 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Trash2, RefreshCw, Package, User, Image as ImageIcon, X, Search } from 'lucide-react';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Trash2, RefreshCw, Package, User, Image as ImageIcon } from 'lucide-react';
 import {
   Tooltip,
   TooltipContent,
@@ -35,6 +27,12 @@ import {
 } from '@/components/ui/tooltip';
 import { toast } from 'sonner';
 import { PaginationBar } from '@/components/share/PaginationBar';
+import { PageHeader } from '@/components/dashboard/page-header';
+import { SearchInput } from '@/components/dashboard/search-input';
+import { StatusBadge } from '@/components/dashboard/status-badge';
+import { EmptyState } from '@/components/dashboard/empty-state';
+import { PhotoGalleryDialog } from '@/components/dashboard/photo-gallery-dialog';
+import { DataCard, DataCardFooter, TableEmptyRow, TableRowsSkeleton } from '@/components/dashboard/data-card';
 
 export default function ItemDonationTable() {
   const [page, setPage] = useState(1);
@@ -57,7 +55,6 @@ export default function ItemDonationTable() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [selectedPhotos, setSelectedPhotos] = useState<string[] | null>(null);
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
-  const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
   const [statusUpdate]= useUpdateItemDonationMutation()
 
   const handleStatusChange = async (id: string, status: string) => {
@@ -96,329 +93,222 @@ export default function ItemDonationTable() {
 
   const openPhotoGallery = (photos: string[]) => {
     setSelectedPhotos(photos);
-    setCurrentPhotoIndex(0);
     setIsPhotoModalOpen(true);
-  };
-
-  const nextPhoto = () => {
-    if (selectedPhotos) {
-      setCurrentPhotoIndex((prev) => (prev + 1) % selectedPhotos.length);
-    }
-  };
-
-  const prevPhoto = () => {
-    if (selectedPhotos) {
-      setCurrentPhotoIndex((prev) => (prev - 1 + selectedPhotos.length) % selectedPhotos.length);
-    }
-  };
-
-  const getStatusConfig = (status: string) => {
-    const config: Record<string, { label: string; className: string }> = {
-      pending: { label: 'Pending', className: 'bg-amber-100 text-amber-700 border-amber-200' },
-      assigned: { label: 'Assigned', className: 'bg-blue-100 text-blue-700 border-blue-200' },
-      picked_up: { label: 'Picked Up', className: 'bg-purple-100 text-purple-700 border-purple-200' },
-      delivered: { label: 'Delivered', className: 'bg-emerald-100 text-emerald-700 border-emerald-200' },
-      cancelled: { label: 'Cancelled', className: 'bg-rose-100 text-rose-700 border-rose-200' },
-    };
-    return config[status] || { label: status, className: 'bg-gray-100 text-gray-700' };
   };
 
   return (
     <TooltipProvider>
-      <div className="border rounded-2xl bg-white shadow-sm overflow-hidden">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between px-6 py-4 border-b bg-gray-50/50 gap-3">
-          <div className="flex items-center gap-2">
-            <Package className="w-5 h-5 text-primary" />
-            <h2 className="font-semibold text-gray-900">Item Donations</h2>
-            {meta && <Badge variant="secondary" className="ml-2">{meta.total} total</Badge>}
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="relative">
-              <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Search items, donor, campaign…"
-                className="pl-8 w-full sm:w-64"
+      <div className="space-y-6">
+        <PageHeader
+          title="Item Donations"
+          description="Review donated items, update pickup status and manage records."
+          icon={Package}
+          badge={meta ? `${meta.total} total` : undefined}
+          actions={
+            <div className="flex items-center gap-2">
+              <SearchInput
                 value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
+                onChange={setSearchInput}
+                placeholder="Search items, donor, campaign…"
               />
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="outline" size="icon" onClick={() => refetch()} aria-label="Refresh list" className="size-10 shrink-0">
+                    <RefreshCw className="size-4" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Refresh list</TooltipContent>
+              </Tooltip>
             </div>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon" onClick={() => refetch()} className="h-8 w-8">
-                  <RefreshCw className="w-4 h-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>Refresh list</TooltipContent>
-            </Tooltip>
-          </div>
-        </div>
+          }
+        />
 
-        {isLoading ? (
-          <TableSkeleton />
-        ) : !items.length ? (
-          <div className="p-12 text-center">
-            <div className="flex flex-col items-center gap-3">
-              <Package className="w-12 h-12 text-gray-300" />
-              <h3 className="text-lg font-semibold text-gray-900">No item donations</h3>
-              <p className="text-sm text-gray-500">
-                {search ? `No matches for "${search}".` : "When donors contribute items, they will appear here."}
-              </p>
-            </div>
-          </div>
-        ) : (
-        <>
-
-        {/* Table */}
-        <div className="overflow-x-auto">
+        <DataCard>
           <Table className="min-w-[1000px]">
             <TableHeader>
-              <TableRow className="bg-gray-50/80">
-                <TableHead className="font-semibold">Donor</TableHead>
-                <TableHead className="font-semibold">Item</TableHead>
-                <TableHead className="font-semibold">Qty</TableHead>
-                <TableHead className="font-semibold">Photos</TableHead>
-                <TableHead className="font-semibold">Status</TableHead>
-                <TableHead className="font-semibold">Campaign</TableHead>
-                <TableHead className="font-semibold text-center">Actions</TableHead>
+              <TableRow>
+                <TableHead>Donor</TableHead>
+                <TableHead>Item</TableHead>
+                <TableHead>Qty</TableHead>
+                <TableHead>Photos</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Campaign</TableHead>
+                <TableHead className="text-center">Actions</TableHead>
               </TableRow>
             </TableHeader>
 
             <TableBody>
-              {items.map((item: any) => {
-                const statusConfig = getStatusConfig(item.status);
-                const photos = item.photos || [];
-                const hasPhotos = photos.length > 0;
+              {isLoading ? (
+                <TableRowsSkeleton columns={7} />
+              ) : !items.length ? (
+                <TableEmptyRow colSpan={7}>
+                  <EmptyState
+                    icon={Package}
+                    title="No item donations"
+                    description={search ? `No matches for "${search}".` : "When donors contribute items, they will appear here."}
+                  />
+                </TableEmptyRow>
+              ) : (
+                items.map((item: any) => {
+                  const photos = item.photos || [];
+                  const hasPhotos = photos.length > 0;
 
-                return (
-                  <TableRow key={item.id} className="group hover:bg-gray-50/50 transition-colors">
-                    {/* Donor column with image */}
-                    <TableCell>
-                      <div className="flex items-center gap-3">
-                        <div className="relative w-10 h-10 rounded-full overflow-hidden bg-gradient-to-br from-primary/20 to-primary/10 flex-shrink-0">
-                          {item.donor?.avatar ? (
+                  return (
+                    <TableRow key={item.id}>
+                      {/* Donor column with image */}
+                      <TableCell>
+                        <div className="flex items-center gap-3">
+                          <div className="relative size-10 shrink-0 overflow-hidden rounded-full bg-primary/10 ring-1 ring-primary/10">
+                            {item.donor?.avatar ? (
+                              <img
+                                src={item.donor.avatar}
+                                alt={item.donor?.name || 'Donor avatar'}
+                                className="h-full w-full object-cover"
+                              />
+                            ) : (
+                              <div className="flex h-full w-full items-center justify-center">
+                                <User className="size-[18px] text-primary" />
+                              </div>
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-medium text-foreground">
+                              {item.donor?.name || 'Anonymous'}
+                            </p>
+                            {item.contactName && item.contactName !== item.donor?.name && (
+                              <p className="text-xs text-muted-foreground">Contact: {item.contactName}</p>
+                            )}
+                            {item.donor?.email && (
+                              <p className="hidden text-xs text-muted-foreground sm:block">{item.donor.email}</p>
+                            )}
+                          </div>
+                        </div>
+                      </TableCell>
+
+                      {/* Item */}
+                      <TableCell className="font-medium capitalize text-foreground">
+                        {item.itemName || '—'}
+                      </TableCell>
+
+                      {/* Quantity */}
+                      <TableCell className="tabular-nums">{item.quantity || 1}</TableCell>
+
+                      {/* Photos column - show first photo as thumbnail, click to open gallery */}
+                      <TableCell>
+                        {hasPhotos ? (
+                          <button
+                            type="button"
+                            className="relative size-12 overflow-hidden rounded-lg ring-1 ring-border transition-all hover:ring-2 hover:ring-primary"
+                            onClick={() => openPhotoGallery(photos)}
+                            aria-label="View photos"
+                          >
                             <img
-                              src={item.donor.avatar}
-                              alt={item.donor?.name || 'Donor avatar'}
-                              className="w-full h-full object-cover"
+                              src={photos[0]}
+                              alt="Donation item"
+                              className="h-full w-full object-cover"
                             />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center">
-                              <User className="w-5 h-5 text-primary" />
-                            </div>
-                          )}
-                        </div>
-                        <div>
-                          <p className="font-medium text-gray-900">
-                            {item.donor?.name || 'Anonymous'}
-                          </p>
-                          {item.contactName && item.contactName !== item.donor?.name && (
-                            <p className="text-xs text-gray-500">Contact: {item.contactName}</p>
-                          )}
-                          {item.donor?.email && (
-                            <p className="text-xs text-gray-400 hidden sm:block">{item.donor.email}</p>
-                          )}
-                        </div>
-                      </div>
-                    </TableCell>
+                            {photos.length > 1 && (
+                              <span className="absolute bottom-0 right-0 rounded-tl-md bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white">
+                                +{photos.length}
+                              </span>
+                            )}
+                          </button>
+                        ) : (
+                          <div className="flex items-center gap-1 text-muted-foreground/60">
+                            <ImageIcon className="size-4" />
+                            <span className="text-sm">—</span>
+                          </div>
+                        )}
+                      </TableCell>
 
-                    {/* Item */}
-                    <TableCell className="capitalize">
-                      {item.itemName || '—'}
-                    </TableCell>
+                      {/* Status badge only */}
+                      <TableCell>
+                        <StatusBadge status={item.status} />
+                      </TableCell>
 
-                    {/* Quantity */}
-                    <TableCell className="font-mono text-sm">{item.quantity || 1}</TableCell>
-
-                    {/* Photos column - show first photo as thumbnail, click to open gallery */}
-                    <TableCell>
-                      {hasPhotos ? (
-                        <div
-                          className="relative w-14 h-14 rounded-lg overflow-hidden cursor-pointer border border-gray-200 hover:border-primary transition-all shadow-sm hover:shadow-md"
-                          onClick={() => openPhotoGallery(photos)}
-                        >
-                          <img
-                            src={photos[0]}
-                            alt="Donation item"
-                            className="w-full h-full object-cover"
-                          />
-                          {photos.length > 1 && (
-                            <div className="absolute bottom-0 right-0 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded-tl-md">
-                              +{photos.length}
-                            </div>
-                          )}
-                        </div>
-                      ) : (
-                        <div className="flex items-center gap-1 text-gray-400">
-                          <ImageIcon className="w-4 h-4" />
-                          <span className="text-sm">—</span>
-                        </div>
-                      )}
-                    </TableCell>
-
-                    {/* Status badge only */}
-                    <TableCell>
-                      <Badge variant="outline" className={statusConfig.className}>
-                        {statusConfig.label}
-                      </Badge>
-                    </TableCell>
-
-                    {/* Campaign */}
-                    <TableCell>
-                      <div>
-                        <p className="font-medium text-gray-900 line-clamp-1">
+                      {/* Campaign */}
+                      <TableCell>
+                        <p className="max-w-[14rem] truncate font-medium text-foreground">
                           {item.campaign?.title || '—'}
                         </p>
-                        <p className="text-xs text-gray-500 mt-0.5 capitalize">
+                        <p className="mt-0.5 text-xs capitalize text-muted-foreground">
                           {item.campaign?.category}
                         </p>
-                      </div>
-                    </TableCell>
+                      </TableCell>
 
-                    {/* Actions: Status Dropdown + Delete Button */}
-                    <TableCell>
-                      <div className="flex items-center justify-center gap-2">
-                        <Select
-                          defaultValue={item.status}
-                          onValueChange={(value) => handleStatusChange(item.id, value)}
-                          disabled={updatingId === item.id}
-                        >
-                          <SelectTrigger className="w-[130px] h-8 text-xs">
-                            <SelectValue placeholder="Change status" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="pending">Pending</SelectItem>
-                            <SelectItem value="assigned">Assigned</SelectItem>
-                            <SelectItem value="picked_up">Picked Up</SelectItem>
-                            <SelectItem value="delivered">Delivered</SelectItem>
-                            <SelectItem value="cancelled">Cancelled</SelectItem>
-                          </SelectContent>
-                        </Select>
+                      {/* Actions: Status Dropdown + Delete Button */}
+                      <TableCell>
+                        <div className="flex items-center justify-center gap-2">
+                          <Select
+                            defaultValue={item.status}
+                            onValueChange={(value) => handleStatusChange(item.id, value)}
+                            disabled={updatingId === item.id}
+                          >
+                            <SelectTrigger size="sm" className="w-[130px] text-xs">
+                              <SelectValue placeholder="Change status" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="pending">Pending</SelectItem>
+                              <SelectItem value="assigned">Assigned</SelectItem>
+                              <SelectItem value="picked_up">Picked Up</SelectItem>
+                              <SelectItem value="delivered">Delivered</SelectItem>
+                              <SelectItem value="cancelled">Cancelled</SelectItem>
+                            </SelectContent>
+                          </Select>
 
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <Button
-                              size="icon"
-                              variant="ghost"
-                              onClick={() => handleDelete(item.id)}
-                              disabled={deletingId === item.id}
-                              className="text-gray-500 hover:text-rose-600 hover:bg-rose-50"
-                            >
-                              {deletingId === item.id ? (
-                                <RefreshCw className="w-4 h-4 animate-spin" />
-                              ) : (
-                                <Trash2 className="w-4 h-4" />
-                              )}
-                            </Button>
-                          </TooltipTrigger>
-                          <TooltipContent>Delete donation</TooltipContent>
-                        </Tooltip>
-                      </div>
-                      {updatingId === item.id && (
-                        <div className="h-0.5 w-full bg-primary/20 rounded-full mt-1 overflow-hidden">
-                          <div className="h-full w-1/2 bg-primary animate-pulse rounded-full" />
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                size="icon-sm"
+                                variant="ghost"
+                                onClick={() => handleDelete(item.id)}
+                                disabled={deletingId === item.id}
+                                aria-label="Delete donation"
+                                className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                              >
+                                {deletingId === item.id ? (
+                                  <RefreshCw className="size-4 animate-spin" />
+                                ) : (
+                                  <Trash2 className="size-4" />
+                                )}
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>Delete donation</TooltipContent>
+                          </Tooltip>
                         </div>
-                      )}
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
+                        {updatingId === item.id && (
+                          <div className="mt-1 h-0.5 w-full overflow-hidden rounded-full bg-primary/20">
+                            <div className="h-full w-1/2 animate-pulse rounded-full bg-primary" />
+                          </div>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })
+              )}
             </TableBody>
           </Table>
-        </div>
-        </>
-        )}
 
-        {meta && (
-          <div className="px-6 pb-4">
-            <PaginationBar
-              page={meta.page}
-              totalPages={meta.totalPages}
-              total={meta.total}
-              limit={meta.limit}
-              onPageChange={setPage}
-            />
-          </div>
-        )}
+          {meta && (
+            <DataCardFooter>
+              <PaginationBar
+                page={meta.page}
+                totalPages={meta.totalPages}
+                total={meta.total}
+                limit={meta.limit}
+                onPageChange={setPage}
+              />
+            </DataCardFooter>
+          )}
+        </DataCard>
       </div>
 
       {/* Photo Gallery Modal */}
-      <Dialog open={isPhotoModalOpen} onOpenChange={setIsPhotoModalOpen}>
-        <DialogContent className="max-w-4xl p-0 bg-black/95 border-none sm:rounded-2xl overflow-hidden">
-          <DialogTitle className="sr-only">Donation Photos</DialogTitle>
-          <div className="relative flex items-center justify-center min-h-[500px]">
-            {selectedPhotos && selectedPhotos.length > 0 && (
-              <>
-                <img
-                  src={selectedPhotos[currentPhotoIndex]}
-                  alt={`Donation photo ${currentPhotoIndex + 1}`}
-                  className="max-h-[80vh] max-w-full object-contain"
-                />
-                {/* Navigation buttons */}
-                {selectedPhotos.length > 1 && (
-                  <>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full"
-                      onClick={prevPhoto}
-                    >
-                      ❮
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white rounded-full"
-                      onClick={nextPhoto}
-                    >
-                      ❯
-                    </Button>
-                  </>
-                )}
-                {/* Close button */}
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="absolute top-2 right-2 bg-black/50 hover:bg-black/70 text-white rounded-full"
-                  onClick={() => setIsPhotoModalOpen(false)}
-                >
-                  <X className="w-5 h-5" />
-                </Button>
-                {/* Counter */}
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/70 text-white px-3 py-1 rounded-full text-sm">
-                  {currentPhotoIndex + 1} / {selectedPhotos.length}
-                </div>
-              </>
-            )}
-          </div>
-        </DialogContent>
-      </Dialog>
+      <PhotoGalleryDialog
+        photos={selectedPhotos}
+        open={isPhotoModalOpen}
+        onOpenChange={setIsPhotoModalOpen}
+      />
     </TooltipProvider>
-  );
-}
-
-// Skeleton loader
-function TableSkeleton() {
-  return (
-    <div className="border rounded-2xl bg-white p-6 space-y-4">
-      <div className="flex items-center justify-between">
-        <Skeleton className="h-7 w-36" />
-        <Skeleton className="h-8 w-8 rounded-full" />
-      </div>
-      <div className="space-y-3">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <div key={i} className="flex items-center gap-4">
-            <Skeleton className="h-12 w-12 rounded-full" />
-            <Skeleton className="h-6 w-32" />
-            <Skeleton className="h-6 w-20" />
-            <Skeleton className="h-14 w-14 rounded-lg" />
-            <Skeleton className="h-6 w-24" />
-            <Skeleton className="h-6 w-40 flex-1" />
-            <Skeleton className="h-8 w-36" />
-            <Skeleton className="h-8 w-8 rounded-full" />
-          </div>
-        ))}
-      </div>
-    </div>
   );
 }

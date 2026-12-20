@@ -19,7 +19,8 @@ function Layout({ children }: { children: ReactNode }) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen text-lg font-medium">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 text-sm font-medium text-muted-foreground">
+        <div className="size-10 animate-spin rounded-full border-2 border-primary/20 border-t-primary" />
         Loading...
       </div>
     );

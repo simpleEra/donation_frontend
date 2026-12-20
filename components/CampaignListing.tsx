@@ -10,6 +10,7 @@ import { CampaignSkeleton } from './CampaignSkeleton'
 import { PaginationBar } from './share/PaginationBar'
 import { Campaign } from '@/lib/types'
 import { useTranslation } from '@/lib/i18n/useTranslation'
+import { PageHero } from './PageHero'
 
 export function CampaignListing() {
   const { t } = useTranslation()
@@ -42,46 +43,41 @@ export function CampaignListing() {
   const campaigns: Campaign[] = data?.data || []
   const meta = data?.meta
 
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
-      <div className="relative bg-gradient-to-br from-primary/10 via-primary/5 to-secondary/10 py-16 border-b border-primary/10 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-black/[0.02] bg-[size:40px_40px]" />
-        <div className="max-w-7xl mx-auto px-6 relative">
-          <div className="max-w-2xl">
-            <h1 className="text-5xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
-              {t('campaignsPage.heroTitle')}
-            </h1>
-            <p className="text-gray-600 mt-3 text-lg">{t('campaignsPage.heroSubtitle')}</p>
-          </div>
-        </div>
-      </div>
+  const pill = (active: boolean) =>
+    `rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
+      active
+        ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/25'
+        : 'border border-border bg-white text-foreground/70 hover:border-primary/30 hover:bg-primary/5 hover:text-foreground'
+    }`
 
-      <div className="max-w-7xl mx-auto px-6 py-10">
-        <div className="relative max-w-md mb-8">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-muted/30 to-white">
+      <PageHero title={t('campaignsPage.heroTitle')} subtitle={t('campaignsPage.heroSubtitle')}>
+        <div className="relative max-w-md">
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder={t('campaignsPage.searchPlaceholder')}
-            className="pl-10 rounded-full bg-white shadow-sm border-gray-200 focus:ring-primary/20"
+            aria-label={t('campaignsPage.searchPlaceholder')}
+            className="h-12 rounded-full border-border/80 bg-white pl-11 shadow-sm"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
           />
         </div>
+      </PageHero>
 
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-10">
-          <div className="flex flex-wrap items-center gap-8">
-            <div>
-              <h3 className="text-sm font-semibold text-gray-700 mb-2 flex items-center gap-1">
-                <Filter className="w-3.5 h-3.5" /> {t('campaignsPage.filterCategoryLabel')}
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mb-8 rounded-2xl border border-border/70 bg-white p-4 shadow-sm sm:p-6 lg:mb-10">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-10">
+            <div className="min-w-0">
+              <h3 className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <Filter className="h-3.5 w-3.5" /> {t('campaignsPage.filterCategoryLabel')}
               </h3>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
+                  aria-pressed={category === ''}
                   onClick={() => { setCategory(''); setPage(1) }}
-                  className={`px-3 py-1.5 text-sm rounded-full transition ${
-                    category === ''
-                      ? 'bg-black text-white shadow-sm hover:bg-gray-800'
-                      : 'bg-gray-50 text-gray-700 border border-gray-200 hover:bg-gray-100'
-                  }`}
+                  className={pill(category === '')}
                 >
                   {t('campaignsPage.all')}
                 </button>
@@ -89,12 +85,9 @@ export function CampaignListing() {
                   <button
                     key={c.id}
                     type="button"
+                    aria-pressed={category === c.id}
                     onClick={() => { setCategory(c.id); setPage(1) }}
-                    className={`px-3 py-1.5 text-sm rounded-full transition ${
-                      category === c.id
-                        ? 'bg-black text-white shadow-sm hover:bg-gray-800'
-                        : 'bg-gray-50 text-gray-700 border border-gray-200 hover:bg-gray-100'
-                    }`}
+                    className={pill(category === c.id)}
                   >
                     {c.name}
                   </button>
@@ -102,21 +95,20 @@ export function CampaignListing() {
               </div>
             </div>
 
-            <div>
-              <h3 className="text-sm font-semibold text-gray-700 mb-2 flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5" /> {t('campaignsPage.filterSortLabel')}
+            <div className="hidden w-px self-stretch bg-border/70 lg:block" aria-hidden />
+
+            <div className="min-w-0">
+              <h3 className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <Clock className="h-3.5 w-3.5" /> {t('campaignsPage.filterSortLabel')}
               </h3>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 {sortOptions.map((sort) => (
                   <button
                     key={sort.value}
                     type="button"
+                    aria-pressed={sortBy === sort.value}
                     onClick={() => { setSortBy(sort.value); setPage(1) }}
-                    className={`px-3 py-1.5 text-sm rounded-full transition ${
-                      sortBy === sort.value
-                        ? 'bg-black text-white shadow-sm hover:bg-gray-800'
-                        : 'bg-gray-50 text-gray-700 border border-gray-200 hover:bg-gray-100'
-                    }`}
+                    className={pill(sortBy === sort.value)}
                   >
                     {sort.label}
                   </button>
@@ -126,7 +118,7 @@ export function CampaignListing() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {isLoading
             ? Array.from({ length: limit }).map((_, i) => <CampaignSkeleton key={i} />)
             : campaigns.map((campaign) => {
@@ -137,28 +129,30 @@ export function CampaignListing() {
         </div>
 
         {!isLoading && campaigns.length === 0 && (
-          <div className="text-center py-16">
-            <div className="bg-gray-50 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-              <Search className="w-8 h-8 text-gray-400" />
+          <div className="mx-auto max-w-md rounded-2xl border border-dashed border-border bg-white px-6 py-16 text-center">
+            <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+              <Search className="size-6" />
             </div>
-            <h3 className="text-xl font-semibold text-gray-700">{t('campaignsPage.emptyTitle')}</h3>
-            <p className="text-gray-500 mt-2">
+            <h3 className="text-lg font-semibold text-foreground">{t('campaignsPage.emptyTitle')}</h3>
+            <p className="mt-2 text-muted-foreground">
               {search ? t('campaignsPage.emptyMatch', { query: search }) : t('campaignsPage.emptyDefault')}
             </p>
           </div>
         )}
 
         {meta && (
-          <PaginationBar
-            page={meta.page}
-            totalPages={meta.totalPages}
-            total={meta.total}
-            limit={meta.limit}
-            onPageChange={(p) => {
-              setPage(p)
-              window.scrollTo({ top: 0, behavior: 'smooth' })
-            }}
-          />
+          <div className="mt-10">
+            <PaginationBar
+              page={meta.page}
+              totalPages={meta.totalPages}
+              total={meta.total}
+              limit={meta.limit}
+              onPageChange={(p) => {
+                setPage(p)
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }}
+            />
+          </div>
         )}
       </div>
     </div>

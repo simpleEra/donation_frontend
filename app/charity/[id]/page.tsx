@@ -11,7 +11,9 @@ import {
   ArrowLeft,
   Heart,
   Loader2,
+  Search,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import {
   Carousel,
@@ -62,20 +64,19 @@ export default function CharityDetailsPage() {
     return (
       <div>
         <Header />
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center px-4">
+        <div className="min-h-[70vh] bg-gradient-to-b from-muted/40 to-white flex items-center justify-center px-4">
           <div className="text-center max-w-md">
-            <div className="text-6xl mb-4">🔍</div>
-            <h1 className="text-2xl font-bold text-gray-800 mb-2">Charity Not Found</h1>
-            <p className="text-gray-600 mb-6">
+            <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl bg-white text-muted-foreground shadow-sm ring-1 ring-border">
+              <Search className="size-7" />
+            </div>
+            <h1 className="text-2xl font-bold text-foreground mb-2">Charity Not Found</h1>
+            <p className="text-muted-foreground mb-6">
               The charity you're looking for doesn't exist or is no longer active.
             </p>
-            <button
-              onClick={() => router.push("/charity")}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition"
-            >
+            <Button onClick={() => router.push("/charity")}>
               <ArrowLeft className="w-4 h-4" />
               Back to Charities
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -85,16 +86,19 @@ export default function CharityDetailsPage() {
   return (
     <div>
       <Header />
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+      <div className="min-h-screen bg-gradient-to-b from-muted/40 to-white">
         {/* Hero Banner */}
-        <div className="relative h-64 md:h-96 w-full overflow-hidden">
-          <img
-            src={charity.banner || charity.logo}
-            alt={charity.name}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute -bottom-10 left-4 md:left-8 z-10">
-            <div className="w-24 h-24 md:w-32 md:h-32 rounded-2xl bg-white shadow-xl p-1 ring-4 ring-white">
+        <div className="relative h-56 sm:h-72 md:h-96 w-full">
+          <div className="absolute inset-0 overflow-hidden">
+            <img
+              src={charity.banner || charity.logo}
+              alt={charity.name}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/5 to-transparent" />
+          </div>
+          <div className="absolute -bottom-10 left-1/2 z-10 w-full max-w-5xl -translate-x-1/2 px-4 sm:px-6 md:-bottom-12">
+            <div className="w-24 h-24 md:w-32 md:h-32 rounded-2xl bg-white shadow-xl p-1.5 ring-4 ring-white">
               <img
                 src={charity.logo}
                 alt={charity.name}
@@ -105,17 +109,17 @@ export default function CharityDetailsPage() {
         </div>
 
         {/* Main Content */}
-        <div className="container mx-auto px-4 py-8 md:py-12">
+        <div className="mx-auto px-4 sm:px-6 pt-16 pb-12 md:pt-20 md:pb-16">
           <div className="max-w-5xl mx-auto">
             {/* Header Section */}
-            <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between mb-8">
               <div>
                 <div className="flex items-center gap-3 flex-wrap">
-                  <h1 className="text-3xl md:text-4xl font-bold text-gray-800">
+                  <h1 className="text-3xl md:text-4xl font-bold text-foreground">
                     {charity.name}
                   </h1>
                   {charity.verified && (
-                    <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full text-sm font-semibold">
+                    <span className="inline-flex items-center gap-1 bg-primary/10 text-primary-strong ring-1 ring-primary/20 px-2.5 py-1 rounded-full text-sm font-semibold">
                       <CheckCircle className="w-4 h-4" />
                       Verified
                     </span>
@@ -123,63 +127,61 @@ export default function CharityDetailsPage() {
                 </div>
                 {charity.mission && (
                   <p
-                    className="text-emerald-700 text-lg italic mt-2"
+                    className="text-primary-strong text-lg italic mt-2 leading-relaxed"
                     dangerouslySetInnerHTML={{ __html: charity.mission }}
                   />
                 )}
               </div>
-              <div className="flex gap-3">
+              <div className="flex shrink-0 gap-3">
                 {charity.website && (
-                  <a
-                    href={charity.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-900 transition"
-                  >
-                    <Globe className="w-4 h-4" />
-                    Website
-                  </a>
+                  <Button asChild variant="outline" size="lg">
+                    <a
+                      href={charity.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Globe className="w-4 h-4" />
+                      Website
+                    </a>
+                  </Button>
                 )}
-                <button
-                  onClick={() => setIsInquiryOpen(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-rose-500 text-white rounded-lg hover:bg-rose-600 transition"
-                >
+                <Button size="lg" onClick={() => setIsInquiryOpen(true)}>
                   <Heart className="w-4 h-4" />
                   Support
-                </button>
+                </Button>
               </div>
             </div>
 
             {/* Description */}
-            <div className="bg-white rounded-2xl shadow-sm p-6 mb-8">
-              <h2 className="text-xl font-semibold text-gray-800 mb-3">About Us</h2>
+            <div className="bg-white rounded-2xl border border-border/70 shadow-sm p-6 sm:p-8 mb-6">
+              <h2 className="text-lg font-semibold text-foreground mb-3">About Us</h2>
               <div
-                className="text-gray-700 leading-relaxed prose max-w-none"
+                className="text-foreground/75 leading-relaxed prose max-w-none"
                 dangerouslySetInnerHTML={{ __html: charity.description || "" }}
               />
             </div>
 
             {/* Contact Information */}
-            <div className="bg-white rounded-2xl shadow-sm p-6 mb-8">
-              <h2 className="text-xl font-semibold text-gray-800 mb-4">
+            <div className="bg-white rounded-2xl border border-border/70 shadow-sm p-6 sm:p-8 mb-8">
+              <h2 className="text-lg font-semibold text-foreground mb-5">
                 Contact Information
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {charity.address && (
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-gray-400 mt-0.5" />
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><MapPin className="w-4 h-4" /></span>
                     <div>
-                      <p className="text-sm font-medium text-gray-500">Address</p>
-                      <p className="text-gray-800">{charity.address}</p>
+                      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Address</p>
+                      <p className="mt-0.5 text-foreground">{charity.address}</p>
                     </div>
                   </div>
                 )}
                 {charity.email && (
                   <div className="flex items-start gap-3">
-                    <Mail className="w-5 h-5 text-gray-400 mt-0.5" />
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><Mail className="w-4 h-4" /></span>
                     <div>
-                      <p className="text-sm font-medium text-gray-500">Email</p>
-                      <a href={`mailto:${charity.email}`} className="text-emerald-600 hover:underline">
+                      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Email</p>
+                      <a href={`mailto:${charity.email}`} className="mt-0.5 block break-all text-primary hover:underline">
                         {charity.email}
                       </a>
                     </div>
@@ -187,10 +189,10 @@ export default function CharityDetailsPage() {
                 )}
                 {charity.phone && (
                   <div className="flex items-start gap-3">
-                    <Phone className="w-5 h-5 text-gray-400 mt-0.5" />
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><Phone className="w-4 h-4" /></span>
                     <div>
-                      <p className="text-sm font-medium text-gray-500">Phone</p>
-                      <a href={`tel:${charity.phone}`} className="text-emerald-600 hover:underline">
+                      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Phone</p>
+                      <a href={`tel:${charity.phone}`} className="mt-0.5 block break-all text-primary hover:underline">
                         {charity.phone}
                       </a>
                     </div>
@@ -203,10 +205,10 @@ export default function CharityDetailsPage() {
             {relatedCharities.length > 0 && (
               <div className="mt-12">
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-2xl font-bold text-gray-800">You might also like</h2>
+                  <h2 className="text-2xl font-bold text-foreground">You might also like</h2>
                   <Link
                     href="/charity"
-                    className="text-emerald-600 hover:text-emerald-700 text-sm font-medium flex items-center gap-1"
+                    className="text-primary hover:text-primary-strong text-sm font-medium flex items-center gap-1"
                   >
                     View all
                     <ArrowLeft className="w-4 h-4 rotate-180" />
@@ -222,7 +224,7 @@ export default function CharityDetailsPage() {
                       >
                         <Link
                           href={`/charity/${related.id}`}
-                          className="group block bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden h-full"
+                          className="group block h-full overflow-hidden rounded-2xl border border-border/70 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lg"
                         >
                           <div className="relative h-40 overflow-hidden">
                             <img
@@ -234,18 +236,18 @@ export default function CharityDetailsPage() {
                           </div>
                           <div className="p-4">
                             <div className="flex items-center justify-between mb-1">
-                              <h3 className="font-semibold text-gray-800 line-clamp-1">
+                              <h3 className="font-semibold text-foreground line-clamp-1">
                                 {related.name}
                               </h3>
                               {related.verified && (
-                                <CheckCircle className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+                                <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
                               )}
                             </div>
                             <div
-                              className="text-gray-600 text-sm line-clamp-2"
+                              className="text-muted-foreground text-sm line-clamp-2"
                               dangerouslySetInnerHTML={{ __html: related.description || "" }}
                             />
-                            <div className="mt-3 text-emerald-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                            <div className="mt-3 text-primary text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
                               Learn more
                               <ArrowLeft className="w-3 h-3 rotate-180" />
                             </div>
@@ -265,7 +267,7 @@ export default function CharityDetailsPage() {
 
         {/* Inquiry Modal */}
         <Dialog open={isInquiryOpen} onOpenChange={setIsInquiryOpen}>
-          <DialogContent className="w-[95vw] max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
             <DialogHeader>
               <DialogTitle>Contact {charity.name}</DialogTitle>
               <DialogDescription>

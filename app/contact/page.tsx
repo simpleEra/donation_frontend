@@ -3,7 +3,11 @@
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { Button } from '@/components/ui/button'
-import { Mail, Phone, MapPin } from 'lucide-react'
+import { Mail, Phone, MapPin, Send } from 'lucide-react'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Label } from '@/components/ui/label'
+import { PageHero } from '@/components/PageHero'
 import { useTranslation } from '@/lib/i18n/useTranslation'
 
 export default function ContactPage() {
@@ -13,51 +17,55 @@ export default function ContactPage() {
     <>
       <Header />
       <main className="bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-          <div className="grid lg:grid-cols-2 gap-12">
-            <div>
-              <h1 className="text-4xl font-bold text-foreground mb-6">{t('contact.title')}</h1>
-              <p className="text-lg text-foreground/70 mb-8">{t('contact.description')}</p>
-
-              <form className="space-y-6">
-                <div>
-                  <label className="block text-foreground font-semibold mb-2">{t('contact.formName')}</label>
-                  <input
-                    type="text"
-                    className="w-full px-4 py-3 border-2 border-border rounded-xl focus:border-primary focus:outline-none"
-                    placeholder={t('contact.formNamePlaceholder')}
-                  />
+        <PageHero title={t('contact.title')} subtitle={t('contact.description')} />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
+            <div className="lg:col-span-3">
+              <form className="surface-card space-y-5 p-6 sm:p-8">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="contact-name">{t('contact.formName')}</Label>
+                    <Input
+                      id="contact-name"
+                      type="text"
+                      className="h-11"
+                      placeholder={t('contact.formNamePlaceholder')}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="contact-email">{t('contact.formEmail')}</Label>
+                    <Input
+                      id="contact-email"
+                      type="email"
+                      className="h-11"
+                      placeholder={t('contact.formEmailPlaceholder')}
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label className="block text-foreground font-semibold mb-2">{t('contact.formEmail')}</label>
-                  <input
-                    type="email"
-                    className="w-full px-4 py-3 border-2 border-border rounded-xl focus:border-primary focus:outline-none"
-                    placeholder={t('contact.formEmailPlaceholder')}
-                  />
-                </div>
-                <div>
-                  <label className="block text-foreground font-semibold mb-2">{t('contact.formMessage')}</label>
-                  <textarea
-                    rows={5}
-                    className="w-full px-4 py-3 border-2 border-border rounded-xl focus:border-primary focus:outline-none resize-none"
+                <div className="space-y-2">
+                  <Label htmlFor="contact-message">{t('contact.formMessage')}</Label>
+                  <Textarea
+                    id="contact-message"
+                    rows={6}
+                    className="resize-none"
                     placeholder={t('contact.formMessagePlaceholder')}
                   />
                 </div>
-                <Button size="lg" className="w-full bg-primary hover:bg-primary/90 rounded-lg h-12 font-semibold">
+                <Button size="lg" className="w-full h-12 font-semibold sm:w-auto sm:px-8">
+                  <Send className="size-4" />
                   {t('contact.sendBtn')}
                 </Button>
               </form>
             </div>
 
-            <div className="space-y-8">
+            <div className="space-y-6 lg:col-span-2">
               <div>
-                <h2 className="text-3xl font-bold text-foreground mb-8">{t('contact.infoTitle')}</h2>
+                <h2 className="text-2xl font-bold text-foreground mb-6">{t('contact.infoTitle')}</h2>
 
-                <div className="space-y-6">
+                <div className="space-y-5">
                   <div className="flex gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-6 h-6 text-primary" />
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 ring-1 ring-primary/15 flex items-center justify-center flex-shrink-0">
+                      <Mail className="w-5 h-5 text-primary" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">{t('contact.emailLabel')}</h3>
@@ -67,8 +75,8 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Phone className="w-6 h-6 text-primary" />
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 ring-1 ring-primary/15 flex items-center justify-center flex-shrink-0">
+                      <Phone className="w-5 h-5 text-primary" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">{t('contact.phoneLabel')}</h3>
@@ -78,8 +86,8 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-6 h-6 text-primary" />
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 ring-1 ring-primary/15 flex items-center justify-center flex-shrink-0">
+                      <MapPin className="w-5 h-5 text-primary" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">{t('contact.addressLabel')}</h3>
@@ -92,19 +100,19 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="bg-primary/5 p-8 rounded-2xl border border-primary/20">
-                <h3 className="text-xl font-bold text-foreground mb-4">{t('contact.quickHelpTitle')}</h3>
+              <div className="bg-primary/5 p-6 sm:p-7 rounded-2xl border border-primary/20">
+                <h3 className="text-lg font-semibold text-foreground mb-4">{t('contact.quickHelpTitle')}</h3>
                 <ul className="space-y-2 text-foreground/70">
                   <li className="flex items-start gap-2">
-                    <span className="text-primary font-bold">•</span>
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
                     <span>{t('contact.quickHelp1')}</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-primary font-bold">•</span>
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
                     <span>{t('contact.quickHelp2')}</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-primary font-bold">•</span>
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
                     <span>{t('contact.quickHelp3')}</span>
                   </li>
                 </ul>

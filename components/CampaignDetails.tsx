@@ -157,14 +157,20 @@ export function CampaignDetails({ id }: CampaignDetailsProps) {
 
   if (error || !campaign) {
     return (
-      <main className="max-w-6xl mx-auto px-4 py-12 text-center">
-        <p className="text-lg text-gray-600 mb-6">
+      <div className="mx-auto max-w-md px-4 py-24 text-center">
+        <div className="mx-auto mb-5 flex size-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+          <Flag className="size-6" />
+        </div>
+        <p className="mb-6 text-lg font-medium text-foreground">
           {error ? 'Failed to load campaign.' : 'Campaign not found.'}
         </p>
         <Button asChild>
-          <Link href="/campaigns">Back to Campaigns</Link>
+          <Link href="/campaigns">
+            <ArrowLeft className="size-4" />
+            Back to Campaigns
+          </Link>
         </Button>
-      </main>
+      </div>
     );
   }
 
@@ -201,25 +207,25 @@ export function CampaignDetails({ id }: CampaignDetailsProps) {
   };
 
   return (
-    <main className="bg-white">
+    <div className="bg-gradient-to-b from-muted/30 to-white">
       {/* top */}
-      <div className="max-w-6xl mx-auto px-4 py-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-5 sm:pt-8">
         <Link
           href="/campaigns"
-          className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
+          className="group inline-flex items-center gap-2 rounded-full border border-border/70 bg-white px-3.5 py-1.5 text-sm font-medium text-foreground/70 shadow-xs transition-colors hover:border-primary/30 hover:text-primary"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
           Back to Campaigns
         </Link>
       </div>
 
       {/* body */}
-      <div className="max-w-6xl mx-auto px-4 pb-20">
-        <div className="grid lg:grid-cols-3 gap-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div className="grid lg:grid-cols-3 gap-8 lg:gap-10">
           {/* left column */}
           <div className="lg:col-span-2 space-y-8">
             {/* image */}
-            <div className="relative h-96 rounded-2xl overflow-hidden bg-gray-100 shadow-md">
+            <div className="relative aspect-[16/10] max-h-[28rem] w-full overflow-hidden rounded-3xl bg-muted shadow-lg shadow-black/5 ring-1 ring-black/5">
               <img
                 src={campaign.image}
                 alt={campaign.title}
@@ -227,7 +233,7 @@ export function CampaignDetails({ id }: CampaignDetailsProps) {
               />
               <div className="absolute top-4 left-4">
                 <span
-                  className={`px-4 py-2 rounded-full text-sm font-semibold shadow-sm ${
+                  className={`px-3.5 py-1.5 rounded-full text-sm font-semibold shadow-sm backdrop-blur-sm ${
                     categoryStyles[categoryKey] || 'bg-gray-100 text-gray-800'
                   }`}
                 >
@@ -238,10 +244,10 @@ export function CampaignDetails({ id }: CampaignDetailsProps) {
 
             {/* title */}
             <div className="space-y-4">
-              <h1 className="text-4xl font-bold text-gray-900 tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight leading-tight">
                 {campaign.title}
               </h1>
-              <div className="flex flex-wrap gap-6 text-gray-600">
+              <div className="grid grid-cols-1 gap-3 rounded-2xl border border-border/70 bg-white p-4 text-muted-foreground shadow-xs sm:grid-cols-3 sm:p-5">
                 <div className="flex items-center gap-3">
                   <Users className="w-5 h-5 text-primary" />
                   <div>
@@ -319,26 +325,26 @@ export function CampaignDetails({ id }: CampaignDetailsProps) {
             )}
 
             {/* story & help */}
-            <div className="space-y-6">
+            <div className="space-y-8">
               <div>
-                <h2 className="text-2xl font-bold mb-3">The Story</h2>
-                <p className="text-gray-700 leading-7">{plainStory}</p>
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-3">The Story</h2>
+                <p className="text-foreground/75 leading-7 sm:leading-8">{plainStory}</p>
               </div>
               <div>
-                <h2 className="text-2xl font-bold mb-3">How You Can Help</h2>
-                <p className="text-gray-700 leading-7">{plainDescription}</p>
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-3">How You Can Help</h2>
+                <p className="text-foreground/75 leading-7 sm:leading-8">{plainDescription}</p>
               </div>
             </div>
 
             {/* ============ PREMIUM MONETARY DONATIONS SECTION ============ */}
             {completedDonations.length > 0 && (
-              <div className="rounded-2xl bg-gradient-to-br from-white to-gray-50/80 border border-gray-100 shadow-sm p-6 transition-all hover:shadow-md">
+              <div className="rounded-2xl border border-border/70 bg-white p-5 shadow-sm sm:p-6">
                 <div className="flex items-center justify-between mb-5">
                   <div className="flex items-center gap-2">
                     <div className="p-2 rounded-full bg-primary/10 text-primary">
                       <Heart className="w-5 h-5" />
                     </div>
-                    <h3 className="font-bold text-xl text-gray-800">Recent Donors</h3>
+                    <h3 className="text-lg font-semibold text-foreground">Recent Donors</h3>
                   </div>
                   <Sparkles className="w-4 h-4 text-amber-400" />
                 </div>
@@ -405,13 +411,13 @@ export function CampaignDetails({ id }: CampaignDetailsProps) {
 
             {/* ============ PREMIUM ITEM DONATIONS SECTION ============ */}
             {campaign.itemDonations?.length > 0 && (
-              <div className="rounded-2xl bg-gradient-to-br from-white to-gray-50/80 border border-gray-100 shadow-sm p-6 transition-all hover:shadow-md">
+              <div className="rounded-2xl border border-border/70 bg-white p-5 shadow-sm sm:p-6">
                 <div className="flex items-center justify-between mb-5">
                   <div className="flex items-center gap-2">
                     <div className="p-2 rounded-full bg-primary/10 text-primary">
                       <Package className="w-5 h-5" />
                     </div>
-                    <h3 className="font-bold text-xl text-gray-800">Item Donations</h3>
+                    <h3 className="text-lg font-semibold text-foreground">Item Donations</h3>
                   </div>
                   <Gift className="w-4 h-4 text-primary/60" />
                 </div>
@@ -513,15 +519,15 @@ export function CampaignDetails({ id }: CampaignDetailsProps) {
           </div>
 
           {/* right sidebar */}
-          <div className="space-y-6">
+          <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
             {/* progress / stats card */}
-            <div className="border rounded-2xl p-6 bg-white shadow-sm">
+            <div className="rounded-2xl border border-border/70 bg-white p-6 shadow-lg shadow-black/[0.03]">
               <div className="space-y-5">
                 {acceptsMoney ? (
                   <>
                     <div>
-                      <p className="text-sm text-gray-500">Collected</p>
-                      <h3 className="text-4xl font-bold text-primary">
+                      <p className="text-sm font-medium text-muted-foreground">Collected</p>
+                      <h3 className="mt-1 text-4xl font-bold tracking-tight tabular-nums text-primary">
                         {(campaign.collectedAmount / 1000).toFixed(1)}K
                       </h3>
                       <p className="text-sm text-gray-500">
@@ -529,9 +535,9 @@ export function CampaignDetails({ id }: CampaignDetailsProps) {
                       </p>
                     </div>
                     <div>
-                      <div className="h-3 rounded-full bg-gray-200 overflow-hidden">
+                      <div className="h-2.5 rounded-full bg-muted overflow-hidden">
                         <div
-                          className="h-3 bg-primary"
+                          className="h-2.5 rounded-full bg-gradient-to-r from-primary to-primary-strong transition-[width] duration-700"
                           style={{ width: `${Math.min(progressPercent, 100)}%` }}
                         />
                       </div>
@@ -547,19 +553,20 @@ export function CampaignDetails({ id }: CampaignDetailsProps) {
                 )}
                 <div className={`grid grid-cols-2 gap-4 ${acceptsMoney ? 'pt-4 border-t' : ''}`}>
                   <div>
-                    <p className="text-2xl font-bold">{daysLeft}</p>
-                    <p className="text-xs text-gray-500">Days Left</p>
+                    <p className="text-2xl font-bold tabular-nums text-foreground">{daysLeft}</p>
+                    <p className="text-xs font-medium text-muted-foreground">Days Left</p>
                   </div>
                   <div>
                     <p className="text-2xl font-bold">
                       {completedDonations.length + (campaign.itemDonations?.length || 0)}
                     </p>
-                    <p className="text-xs text-gray-500">Supporters</p>
+                    <p className="text-xs font-medium text-muted-foreground">Supporters</p>
                   </div>
                 </div>
                 {/* Money Donation Button — only when this campaign accepts money */}
                 {acceptsMoney && (
                   <Button
+                    size="lg"
                     className="w-full"
                     onClick={handleDonateMoney}
                     disabled={isCompleted}
@@ -575,14 +582,15 @@ export function CampaignDetails({ id }: CampaignDetailsProps) {
 
             {/* accepted items */}
             {campaign.acceptedItems?.length > 0 && (
-              <div className="border rounded-2xl p-6 bg-white shadow-sm">
-                <h3 className="font-bold mb-4 flex items-center gap-2">
+              <div className="rounded-2xl border border-border/70 bg-white p-6 shadow-sm">
+                <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
                   <Package className="w-5 h-5 text-primary" />
                   Items You Can Donate
                 </h3>
                 <div className="space-y-3 mb-5">
                   {campaign.acceptedItems.map((item: string, index: number) => (
-                    <div key={index} className="border-l-4 border-primary/40 pl-3 text-gray-700">
+                    <div key={index} className="flex items-center gap-2.5 rounded-lg bg-muted/50 px-3 py-2 text-sm text-foreground/80">
+                      <CheckCircle className="size-4 shrink-0 text-primary" />
                       {item}
                     </div>
                   ))}
@@ -612,33 +620,33 @@ export function CampaignDetails({ id }: CampaignDetailsProps) {
             )}
 
             {/* trust badges */}
-            <div className="space-y-3 text-sm text-gray-600">
+            <div className="space-y-3 rounded-2xl border border-border/70 bg-white p-5 text-sm text-foreground/70">
               <div className="flex gap-3 items-center">
-                <CheckCircle className="w-5 h-5 text-green-500" />
+                <CheckCircle className="w-5 h-5 text-primary" />
                 <span>Campaign verified</span>
               </div>
               <div className="flex gap-3 items-center">
-                <CheckCircle className="w-5 h-5 text-green-500" />
+                <CheckCircle className="w-5 h-5 text-primary" />
                 <span>Transparent fund management</span>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 
 // Skeleton loader with improved matching design
 function CampaignDetailsSkeleton() {
   return (
-    <main className="bg-white">
-      <div className="max-w-6xl mx-auto px-4 py-6">
-        <Skeleton className="h-6 w-40" />
+    <div>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-5 sm:pt-8">
+        <Skeleton className="h-8 w-44 rounded-full" />
       </div>
-      <div className="max-w-6xl mx-auto px-4 pb-20 grid lg:grid-cols-3 gap-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 grid lg:grid-cols-3 gap-8 lg:gap-10">
         <div className="lg:col-span-2 space-y-6">
-          <Skeleton className="h-96 rounded-2xl" />
+          <Skeleton className="aspect-[16/10] max-h-[28rem] w-full rounded-3xl" />
           <Skeleton className="h-10 w-2/3" />
           <Skeleton className="h-32 w-full" />
           <Skeleton className="h-32 w-full" />
@@ -650,6 +658,6 @@ function CampaignDetailsSkeleton() {
           <Skeleton className="h-52 rounded-2xl" />
         </div>
       </div>
-    </main>
+    </div>
   );
 }

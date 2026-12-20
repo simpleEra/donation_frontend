@@ -3,9 +3,12 @@
 import { useEffect, useState } from "react";
 import { CampaignFormModal } from "@/components/CampaignFormModal";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Search, CheckCircle } from "lucide-react";
+import { CheckCircle, Megaphone, Pencil, Plus, Trash2 } from "lucide-react";
+import { PageHeader } from "@/components/dashboard/page-header";
+import { SearchInput } from "@/components/dashboard/search-input";
+import { StatusBadge } from "@/components/dashboard/status-badge";
+import { EmptyState } from "@/components/dashboard/empty-state";
+import { DataCard, DataCardFooter, TableEmptyRow, TableRowsSkeleton } from "@/components/dashboard/data-card";
 
 import {
   Table,
@@ -176,23 +179,26 @@ export default function Page() {
   const saving = createLoading || updateLoading;
 
   return (
-    <div className="p-6 space-y-6">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <h1 className="text-2xl font-bold">Campaign List</h1>
-
-        <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
-          <div className="relative">
-            <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Search campaigns…"
-              className="pl-8 w-full sm:w-64"
+    <div className="space-y-6">
+      <PageHeader
+        title="Campaign List"
+        description="Create, edit and close out fundraising campaigns."
+        icon={Megaphone}
+        badge={meta ? `${meta.total} total` : undefined}
+        actions={
+          <>
+            <SearchInput
               value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
+              onChange={setSearchInput}
+              placeholder="Search campaigns…"
             />
-          </div>
-          <Button onClick={handleCreate}>+ Create Campaign</Button>
-        </div>
-      </div>
+            <Button onClick={handleCreate} className="shrink-0">
+              <Plus className="size-4" />
+              Create Campaign
+            </Button>
+          </>
+        }
+      />
 
       <CampaignFormModal
         open={open}
@@ -206,110 +212,121 @@ export default function Page() {
         }}
       />
 
-      <div className="border rounded-xl overflow-hidden">
-        <Table>
+      <DataCard>
+        <Table className="min-w-[860px]">
           <TableHeader>
             <TableRow>
-              <TableHead>Image</TableHead>
-              <TableHead>Title</TableHead>
-              <TableHead>Goal</TableHead>
+              <TableHead>Campaign</TableHead>
+              <TableHead className="text-right">Goal</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>End Date</TableHead>
-              <TableHead>Actions</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
 
           <TableBody>
             {isLoading ? (
-              <TableRow>
-                <TableCell colSpan={6} className="text-center py-6">
-                  Loading...
-                </TableCell>
-              </TableRow>
+              <TableRowsSkeleton columns={5} />
             ) : campaigns.length > 0 ? (
               campaigns.map((item: any) => (
                 <TableRow key={item.id}>
                   <TableCell>
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-14 h-14 rounded object-cover"
-                    />
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="size-12 shrink-0 rounded-lg object-cover ring-1 ring-border"
+                      />
+                      <span className="max-w-[18rem] truncate font-medium text-foreground">
+                        {item.title}
+                      </span>
+                    </div>
                   </TableCell>
 
-                  <TableCell>{item.title}</TableCell>
-
-                  <TableCell>{item.goalAmount}</TableCell>
-
-                  <TableCell>
-                    {item.status === "completed" ? (
-                      <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 border-emerald-200">
-                        completed
-                      </Badge>
-                    ) : (
-                      <Badge>{item.status}</Badge>
-                    )}
+                  <TableCell className="text-right font-semibold tabular-nums">
+                    {typeof item.goalAmount === "number" ? item.goalAmount.toLocaleString() : item.goalAmount}
                   </TableCell>
 
                   <TableCell>
+                    <StatusBadge status={item.status} />
+                  </TableCell>
+
+                  <TableCell className="text-muted-foreground">
                     {new Date(item.endDate).toLocaleDateString()}
                   </TableCell>
 
-                  <TableCell className="space-x-2">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => handleEdit(item)}
-                    >
-                      Edit
-                    </Button>
-
-                    {item.status !== "completed" && (
+                  <TableCell>
+                    <div className="flex items-center justify-end gap-2">
                       <Button
                         size="sm"
                         variant="outline"
-                        className="text-emerald-700 border-emerald-200 hover:bg-emerald-50"
-                        onClick={() => setCompleting(item)}
+                        onClick={() => handleEdit(item)}
                       >
-                        <CheckCircle className="w-3.5 h-3.5 mr-1" />
-                        Complete
+                        <Pencil className="size-3.5" />
+                        Edit
                       </Button>
-                    )}
 
-                    <Button
-                      size="sm"
-                      variant="destructive"
-                      disabled={deleteLoading}
-                      onClick={() => handleDelete(item.id)}
-                    >
-                      Delete
-                    </Button>
+                      {item.status !== "completed" && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="border-emerald-200 text-emerald-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800"
+                          onClick={() => setCompleting(item)}
+                        >
+                          <CheckCircle className="size-3.5" />
+                          Complete
+                        </Button>
+                      )}
+
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                        disabled={deleteLoading}
+                        onClick={() => handleDelete(item.id)}
+                      >
+                        <Trash2 className="size-3.5" />
+                        Delete
+                      </Button>
+                    </div>
                   </TableCell>
                 </TableRow>
               ))
             ) : (
-              <TableRow>
-                <TableCell colSpan={6} className="text-center py-6">
-                  No Campaign Found
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow colSpan={5}>
+                <EmptyState
+                  icon={Megaphone}
+                  title="No Campaign Found"
+                  description={search ? `No matches for "${search}".` : "Create your first campaign to start raising support."}
+                  action={
+                    !search && (
+                      <Button size="sm" onClick={handleCreate}>
+                        <Plus className="size-4" />
+                        Create Campaign
+                      </Button>
+                    )
+                  }
+                />
+              </TableEmptyRow>
             )}
           </TableBody>
         </Table>
-      </div>
 
-      {meta && (
-        <PaginationBar
-          page={meta.page}
-          totalPages={meta.totalPages}
-          total={meta.total}
-          limit={meta.limit}
-          onPageChange={setPage}
-        />
-      )}
+        {meta && (
+          <DataCardFooter>
+            <PaginationBar
+              page={meta.page}
+              totalPages={meta.totalPages}
+              total={meta.total}
+              limit={meta.limit}
+              onPageChange={setPage}
+            />
+          </DataCardFooter>
+        )}
+      </DataCard>
 
       <Dialog open={!!completing} onOpenChange={(o) => !o && setCompleting(null)}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
           <DialogHeader>
             <DialogTitle>Mark Campaign as Successful</DialogTitle>
             <DialogDescription>

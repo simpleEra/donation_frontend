@@ -179,7 +179,7 @@ function ItemDonationForm({
             onChange={handleChange}
             type="text"
             placeholder="Your Name"
-            className="w-full border rounded-lg p-3 disabled:bg-gray-100"
+            className="w-full rounded-xl px-3.5 py-2.5 text-sm border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-70"
             required
           />
 
@@ -190,7 +190,7 @@ function ItemDonationForm({
             onChange={handleChange}
             type="email"
             placeholder="Email"
-            className="w-full border rounded-lg p-3 disabled:bg-gray-100"
+            className="w-full rounded-xl px-3.5 py-2.5 text-sm border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-70"
             required
           />
 
@@ -200,7 +200,7 @@ function ItemDonationForm({
             onChange={handleChange}
             type="text"
             placeholder="Phone Number *"
-            className="w-full border rounded-lg p-3"
+            className="w-full rounded-xl px-3.5 py-2.5 text-sm border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15"
             required
           />
 
@@ -208,7 +208,7 @@ function ItemDonationForm({
             name="itemName"
             value={formData.itemName}
             onChange={handleChange}
-            className="w-full border rounded-lg p-3"
+            className="w-full rounded-xl px-3.5 py-2.5 text-sm border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15"
             required
             disabled={acceptedItems.length === 0}
           >
@@ -230,7 +230,7 @@ function ItemDonationForm({
             onChange={handleChange}
             type="number"
             min="1"
-            className="w-full border rounded-lg p-3"
+            className="w-full rounded-xl px-3.5 py-2.5 text-sm border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15"
             required
           />
 
@@ -238,7 +238,7 @@ function ItemDonationForm({
             name="condition"
             value={formData.condition}
             onChange={handleChange}
-            className="w-full border rounded-lg p-3"
+            className="w-full rounded-xl px-3.5 py-2.5 text-sm border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15"
           >
             <option value="new">
               New
@@ -260,7 +260,7 @@ function ItemDonationForm({
             onChange={handleChange}
             rows={3}
             placeholder="Description"
-            className="w-full border rounded-lg p-3"
+            className="w-full rounded-xl px-3.5 py-2.5 text-sm border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15"
           />
 
           <input
@@ -269,7 +269,7 @@ function ItemDonationForm({
             onChange={handleChange}
             type="text"
             placeholder="Pickup Address *"
-            className="w-full border rounded-lg p-3"
+            className="w-full rounded-xl px-3.5 py-2.5 text-sm border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15"
             required
           />
 
@@ -279,7 +279,7 @@ function ItemDonationForm({
               value={formData.preferredDate}
               onChange={handleChange}
               type="date"
-              className="border rounded-lg p-3"
+              className="rounded-xl px-3.5 py-2.5 text-sm border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15"
               required
             />
 
@@ -289,7 +289,7 @@ function ItemDonationForm({
               onChange={handleChange}
               type="text"
               placeholder="10am - 2pm"
-              className="border rounded-lg p-3"
+              className="rounded-xl px-3.5 py-2.5 text-sm border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15"
               required
             />
           </div>

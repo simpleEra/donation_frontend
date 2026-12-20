@@ -26,34 +26,35 @@ export function TestimonialsSection({ testimonials: testimonialsProp }: Testimon
   const testimonials = testimonialsProp ?? tArr<Testimonial>('testimonials.items');
 
   return (
-    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-primary/5 to-transparent">
+    <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-primary/5 to-transparent">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-12 text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">{t('testimonials.title')}</h2>
+        <div className="mb-12 sm:mb-14 text-center max-w-2xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">{t('testimonials.title')}</h2>
           <p className="text-lg text-foreground/60">{t('testimonials.subtitle')}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
           {testimonials.map((testimonial, index) => (
             <div
               key={index}
-              className="bg-white p-8 rounded-2xl border border-border/50 shadow-sm hover:shadow-lg hover:border-primary/20 transition-all duration-300 group"
+              className="surface-card surface-card-hover group relative flex flex-col p-6 sm:p-8"
             >
               <div className="flex gap-1 mb-4">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                 ))}
               </div>
-              <p className="text-foreground/80 text-base leading-relaxed mb-6 italic">
+              <p className="flex-1 text-foreground/75 text-base leading-relaxed mb-6">
                 &quot;{testimonial.text}&quot;
               </p>
-              <div className="flex items-center gap-4">
-                <div className="relative w-12 h-12">
+              <div className="flex items-center gap-3.5 border-t border-border/60 pt-5">
+                <div className="relative w-11 h-11 shrink-0">
                   <Image
                     src={testimonial.avatar ?? fallbackAvatars[index % fallbackAvatars.length]}
                     alt={testimonial.name}
                     fill
-                    className="rounded-full object-cover"
+                    sizes="48px"
+                    className="rounded-full object-cover ring-2 ring-white shadow-sm"
                   />
                 </div>
                 <div>
