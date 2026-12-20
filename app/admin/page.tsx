@@ -2,7 +2,8 @@
 
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Users, TrendingUp, Gift, DollarSign, Eye, Activity, ArrowUpRight } from 'lucide-react'
+import { Users, TrendingUp, Gift, DollarSign, Eye, Activity, ArrowUpRight, BarChart3 } from 'lucide-react'
+import { PageHeader } from '@/components/dashboard/page-header'
 
 export default function AdminOverview() {
   const stats = [
@@ -91,30 +92,27 @@ export default function AdminOverview() {
   ]
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-foreground">Admin Dashboard</h1>
-        <p className="text-muted-foreground mt-2">Platform overview and key metrics</p>
-      </div>
+      <PageHeader title="Admin Dashboard" description="Platform overview and key metrics" icon={BarChart3} />
 
       {/* Stats Grid */}
-      <div className="grid md:grid-cols-4 gap-6">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat, idx) => {
           const StatIcon = stat.icon
           return (
-            <Card key={idx} className="p-6 hover:shadow-lg transition-shadow">
-              <div className="flex items-center justify-between mb-4">
-                <div className={`p-3 rounded-lg bg-${stat.color}/10`}>
-                  <StatIcon className={`w-6 h-6 text-${stat.color}`} />
+            <Card key={idx} className="gap-0 p-5 transition-shadow hover:shadow-md">
+              <div className="mb-4 flex items-center justify-between">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
+                  <StatIcon className="size-5 text-primary" />
                 </div>
-                <span className="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded-full flex items-center gap-1">
+                <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
                   <ArrowUpRight className="w-3 h-3" />
                   {stat.change}
                 </span>
               </div>
-              <h3 className="text-sm text-muted-foreground mb-1">{stat.label}</h3>
-              <p className="text-2xl font-bold text-foreground">{stat.value}</p>
+              <h3 className="mb-1 text-sm font-medium text-muted-foreground">{stat.label}</h3>
+              <p className="text-2xl font-semibold tracking-tight tabular-nums text-foreground">{stat.value}</p>
             </Card>
           )
         })}
@@ -123,8 +121,8 @@ export default function AdminOverview() {
       {/* Charts and Activity */}
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Activity */}
-        <Card className="p-6">
-          <h2 className="text-lg font-bold text-foreground mb-4">Platform Activity</h2>
+        <Card className="gap-0 p-6">
+          <h2 className="text-base font-semibold text-foreground mb-4">Platform Activity</h2>
           <div className="space-y-4">
             {[
               { label: 'New Users', value: 234, trend: '+15%' },
@@ -132,7 +130,7 @@ export default function AdminOverview() {
               { label: 'Items Collected', value: 567, trend: '+12%' },
               { label: 'Campaigns Created', value: 45, trend: '+5%' },
             ].map((item, idx) => (
-              <div key={idx} className="flex items-center justify-between p-3 border border-border rounded-lg">
+              <div key={idx} className="flex items-center justify-between rounded-xl border border-border/70 p-3">
                 <div>
                   <p className="text-sm font-semibold text-foreground">{item.label}</p>
                   <p className="text-xs text-muted-foreground">This month</p>
@@ -147,8 +145,8 @@ export default function AdminOverview() {
         </Card>
 
         {/* System Health */}
-        <Card className="p-6">
-          <h2 className="text-lg font-bold text-foreground mb-4">System Health</h2>
+        <Card className="gap-0 p-6">
+          <h2 className="text-base font-semibold text-foreground mb-4">System Health</h2>
           <div className="space-y-4">
             {[
               { label: 'API Response', value: '98ms', status: 'good' },
@@ -156,7 +154,7 @@ export default function AdminOverview() {
               { label: 'Server Load', value: '45%', status: 'good' },
               { label: 'Uptime', value: '99.9%', status: 'good' },
             ].map((item, idx) => (
-              <div key={idx} className="flex items-center justify-between p-3 border border-border rounded-lg">
+              <div key={idx} className="flex items-center justify-between rounded-xl border border-border/70 p-3">
                 <div>
                   <p className="text-sm font-semibold text-foreground">{item.label}</p>
                 </div>
@@ -170,10 +168,10 @@ export default function AdminOverview() {
         </Card>
 
         {/* Quick Actions */}
-        <Card className="p-6">
-          <h2 className="text-lg font-bold text-foreground mb-4">Quick Actions</h2>
+        <Card className="gap-0 p-6">
+          <h2 className="text-base font-semibold text-foreground mb-4">Quick Actions</h2>
           <div className="space-y-3">
-            <Button className="w-full justify-start bg-primary hover:bg-primary/90">
+            <Button className="w-full justify-start">
               <Eye className="w-4 h-4 mr-2" />
               View All Users
             </Button>
@@ -194,28 +192,28 @@ export default function AdminOverview() {
       </div>
 
       {/* Recent Users */}
-      <Card className="p-6">
+      <Card className="gap-0 p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-bold text-foreground">Recent Users</h2>
+          <h2 className="text-base font-semibold text-foreground">Recent Users</h2>
           <Button variant="ghost" size="sm" className="text-primary hover:bg-primary/10">
             View All
           </Button>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full">
+          <table className="w-full min-w-[640px] text-sm">
             <thead>
-              <tr className="border-b border-border">
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Name</th>
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Email</th>
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Role</th>
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Joined</th>
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Status</th>
+              <tr className="border-b border-border bg-muted/40">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">Name</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">Email</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">Role</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">Joined</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status</th>
               </tr>
             </thead>
             <tbody>
               {recentUsers.map((user) => (
-                <tr key={user.id} className="border-b border-border hover:bg-muted/50 transition-colors">
-                  <td className="py-4 px-4 font-semibold text-foreground">{user.name}</td>
+                <tr key={user.id} className="border-b border-border/60 transition-colors last:border-0 hover:bg-muted/40">
+                  <td className="py-4 px-4 font-medium text-foreground">{user.name}</td>
                   <td className="py-4 px-4 text-muted-foreground text-sm">{user.email}</td>
                   <td className="py-4 px-4 text-muted-foreground text-sm">{user.role}</td>
                   <td className="py-4 px-4 text-muted-foreground text-sm">{user.joined}</td>
@@ -236,28 +234,28 @@ export default function AdminOverview() {
       </Card>
 
       {/* Recent Transactions */}
-      <Card className="p-6">
+      <Card className="gap-0 p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-bold text-foreground">Recent Transactions</h2>
+          <h2 className="text-base font-semibold text-foreground">Recent Transactions</h2>
           <Button variant="ghost" size="sm" className="text-primary hover:bg-primary/10">
             View All
           </Button>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full">
+          <table className="w-full min-w-[640px] text-sm">
             <thead>
-              <tr className="border-b border-border">
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">User</th>
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Amount</th>
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Campaign</th>
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Date</th>
-                <th className="text-left py-3 px-4 font-semibold text-muted-foreground">Status</th>
+              <tr className="border-b border-border bg-muted/40">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">User</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">Amount</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">Campaign</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">Date</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status</th>
               </tr>
             </thead>
             <tbody>
               {recentTransactions.map((trans) => (
-                <tr key={trans.id} className="border-b border-border hover:bg-muted/50 transition-colors">
-                  <td className="py-4 px-4 font-semibold text-foreground">{trans.user}</td>
+                <tr key={trans.id} className="border-b border-border/60 transition-colors last:border-0 hover:bg-muted/40">
+                  <td className="py-4 px-4 font-medium text-foreground">{trans.user}</td>
                   <td className="py-4 px-4 text-primary font-bold">{trans.amount}</td>
                   <td className="py-4 px-4 text-muted-foreground text-sm">{trans.campaign}</td>
                   <td className="py-4 px-4 text-muted-foreground text-sm">{trans.date}</td>

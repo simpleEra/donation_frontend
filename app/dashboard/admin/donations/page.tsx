@@ -10,10 +10,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react";
+import { AlertCircle, TrendingUp } from "lucide-react";
 import { PaginationBar } from "@/components/share/PaginationBar";
+import { PageHeader } from "@/components/dashboard/page-header";
+import { SearchInput } from "@/components/dashboard/search-input";
+import { StatusBadge } from "@/components/dashboard/status-badge";
+import { EmptyState } from "@/components/dashboard/empty-state";
+import { DataCard, DataCardFooter, TableEmptyRow, TableRowsSkeleton } from "@/components/dashboard/data-card";
 
 function Page() {
   const [page, setPage] = useState(1);
@@ -32,37 +35,44 @@ function Page() {
   const { data, isLoading, isError } = useGetDonationsQuery({ page, limit, search });
 
   if (isError) {
-    return <div className="p-6 text-red-500">Something went wrong</div>;
+    return (
+      <DataCard>
+        <EmptyState
+          icon={AlertCircle}
+          title="Something went wrong"
+          description="We couldn't load donations. Please refresh the page and try again."
+        />
+      </DataCard>
+    );
   }
 
   const donations = data?.data || [];
   const meta = data?.meta;
 
   return (
-    <div className="p-6 space-y-4">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <h2 className="text-xl font-semibold">All Donations</h2>
-        <div className="relative">
-          <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            placeholder="Search donor, email, transaction…"
-            className="pl-8 w-full sm:w-72"
+    <div className="space-y-6">
+      <PageHeader
+        title="All Donations"
+        description="Every money donation received across campaigns."
+        icon={TrendingUp}
+        badge={meta ? `${meta.total} total` : undefined}
+        actions={
+          <SearchInput
             value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
+            onChange={setSearchInput}
+            placeholder="Search donor, email, transaction…"
           />
-        </div>
-      </div>
+        }
+      />
 
-      <div className="rounded-xl border p-4 overflow-x-auto">
-        <Table>
+      <DataCard>
+        <Table className="min-w-[900px]">
           <TableHeader>
             <TableRow>
-              <TableHead>#</TableHead>
+              <TableHead className="w-12">#</TableHead>
               <TableHead>Campaign</TableHead>
-              <TableHead>Image</TableHead>
               <TableHead>Donor</TableHead>
-              <TableHead>Email</TableHead>
-              <TableHead>Amount</TableHead>
+              <TableHead className="text-right">Amount</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Date</TableHead>
             </TableRow>
@@ -70,69 +80,64 @@ function Page() {
 
           <TableBody>
             {isLoading ? (
-              Array.from({ length: 5 }).map((_, index) => (
-                <TableRow key={index}>
-                  <TableCell><Skeleton className="h-5 w-8" /></TableCell>
-                  <TableCell><Skeleton className="h-5 w-32" /></TableCell>
-                  <TableCell><Skeleton className="h-10 w-10 rounded-md" /></TableCell>
-                  <TableCell><Skeleton className="h-5 w-28" /></TableCell>
-                  <TableCell><Skeleton className="h-5 w-40" /></TableCell>
-                  <TableCell><Skeleton className="h-5 w-16" /></TableCell>
-                  <TableCell><Skeleton className="h-5 w-20" /></TableCell>
-                  <TableCell><Skeleton className="h-5 w-24" /></TableCell>
-                </TableRow>
-              ))
+              <TableRowsSkeleton columns={6} />
             ) : donations.length > 0 ? (
               donations.map((item: any, index: number) => (
                 <TableRow key={item.id}>
-                  <TableCell>{(page - 1) * limit + index + 1}</TableCell>
-                  <TableCell>{item.campaign?.title}</TableCell>
-                  <TableCell>
-                    <img
-                      src={item.campaign?.image || "/placeholder.png"}
-                      alt="campaign"
-                      className="h-10 w-10 rounded-md object-cover"
-                    />
-                  </TableCell>
-                  <TableCell>{item.donorName}</TableCell>
-                  <TableCell>{item.donorEmail}</TableCell>
-                  <TableCell>{item.amount}</TableCell>
-                  <TableCell>
-                    <span
-                      className={`px-2 py-1 rounded text-xs ${
-                        item.status === "paid"
-                          ? "bg-green-100 text-green-600"
-                          : "bg-yellow-100 text-yellow-600"
-                      }`}
-                    >
-                      {item.status}
-                    </span>
+                  <TableCell className="text-muted-foreground tabular-nums">
+                    {(page - 1) * limit + index + 1}
                   </TableCell>
                   <TableCell>
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={item.campaign?.image || "/placeholder.jpg"}
+                        alt="campaign"
+                        className="size-10 shrink-0 rounded-lg object-cover ring-1 ring-border"
+                      />
+                      <span className="max-w-[16rem] truncate font-medium text-foreground">
+                        {item.campaign?.title || "—"}
+                      </span>
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <p className="font-medium text-foreground">{item.donorName || "Anonymous"}</p>
+                    <p className="text-xs text-muted-foreground">{item.donorEmail}</p>
+                  </TableCell>
+                  <TableCell className="text-right font-semibold tabular-nums">
+                    {typeof item.amount === "number" ? item.amount.toLocaleString() : item.amount}
+                  </TableCell>
+                  <TableCell>
+                    <StatusBadge status={item.status} />
+                  </TableCell>
+                  <TableCell className="text-muted-foreground">
                     {new Date(item.createdAt).toLocaleDateString()}
                   </TableCell>
                 </TableRow>
               ))
             ) : (
-              <TableRow>
-                <TableCell colSpan={8} className="text-center py-6">
-                  No Donations Found
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow colSpan={6}>
+                <EmptyState
+                  icon={TrendingUp}
+                  title="No donations found"
+                  description={search ? `No matches for "${search}".` : "Money donations will appear here."}
+                />
+              </TableEmptyRow>
             )}
           </TableBody>
         </Table>
-      </div>
 
-      {meta && (
-        <PaginationBar
-          page={meta.page}
-          totalPages={meta.totalPages}
-          total={meta.total}
-          limit={meta.limit}
-          onPageChange={setPage}
-        />
-      )}
+        {meta && (
+          <DataCardFooter>
+            <PaginationBar
+              page={meta.page}
+              totalPages={meta.totalPages}
+              total={meta.total}
+              limit={meta.limit}
+              onPageChange={setPage}
+            />
+          </DataCardFooter>
+        )}
+      </DataCard>
     </div>
   );
 }

@@ -80,8 +80,8 @@ const MenuButton: React.FC<MenuButtonProps> = ({
     onClick={onClick}
     disabled={disabled}
     className={cn(
-      "p-2 rounded hover:bg-gray-100 transition-colors",
-      isActive && "bg-gray-100",
+      "rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-background hover:text-foreground hover:shadow-xs",
+      isActive && "bg-background text-primary shadow-xs",
       disabled && "opacity-50 cursor-not-allowed"
     )}
   >
@@ -185,7 +185,7 @@ export function RichTextEditor({
 
   return (
     <div
-      className={cn("border rounded-md editor-container", className)}
+      className={cn("editor-container overflow-hidden rounded-xl border border-input bg-background shadow-xs transition-[border-color,box-shadow] focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15", className)}
       onClick={handleContainerClick}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -197,7 +197,7 @@ export function RichTextEditor({
       aria-label="Rich Text Editor"
     >
       {/* Toolbar */}
-      <div className="flex items-center flex-wrap gap-1 p-2 border-b bg-white">
+      <div className="flex items-center flex-wrap gap-0.5 border-b border-border/70 bg-muted/40 p-1.5">
         {/* Text Formatting */}
         <MenuButton
           onClick={() => editor?.chain().focus().toggleBold().run()}
@@ -230,7 +230,7 @@ export function RichTextEditor({
           <Highlighter className="w-4 h-4" />
         </MenuButton>
 
-        <div className="w-px h-4 bg-gray-200 mx-1" />
+        <div className="mx-1 h-5 w-px bg-border" />
 
         {/* Text Alignment */}
         <MenuButton
@@ -258,7 +258,7 @@ export function RichTextEditor({
           <AlignJustify className="w-4 h-4" />
         </MenuButton>
 
-        <div className="w-px h-4 bg-gray-200 mx-1" />
+        <div className="mx-1 h-5 w-px bg-border" />
 
         {/* Lists */}
         <MenuButton
@@ -274,7 +274,7 @@ export function RichTextEditor({
           <ListOrdered className="w-4 h-4" />
         </MenuButton>
 
-        <div className="w-px h-4 bg-gray-200 mx-1" />
+        <div className="mx-1 h-5 w-px bg-border" />
 
         {/* Other */}
         <MenuButton
@@ -290,7 +290,7 @@ export function RichTextEditor({
           <Code className="w-4 h-4" />
         </MenuButton>
 
-        <div className="w-px h-4 bg-gray-200 mx-1" />
+        <div className="mx-1 h-5 w-px bg-border" />
 
         {/* Links and Images */}
         <MenuButton onClick={addLink} isActive={editor?.isActive("link")}>
@@ -300,7 +300,7 @@ export function RichTextEditor({
           <ImageIcon className="w-4 h-4" />
         </MenuButton>
 
-        <div className="w-px h-4 bg-gray-200 mx-1" />
+        <div className="mx-1 h-5 w-px bg-border" />
 
         {/* Undo/Redo */}
         <MenuButton
@@ -318,7 +318,7 @@ export function RichTextEditor({
       </div>
 
       {/* Editor Content */}
-      <div className="min-h-[200px] [&_.ProseMirror]:min-h-[200px] [&_.ProseMirror]:outline-none [&_.ProseMirror_ul]:list-disc [&_.ProseMirror_ul]:ml-4 [&_.ProseMirror_ol]:list-decimal [&_.ProseMirror_ol]:ml-4">
+      <div className="min-h-[200px] px-3.5 py-3 text-sm leading-relaxed [&_.ProseMirror]:min-h-[200px] [&_.ProseMirror]:outline-none [&_.ProseMirror_ul]:list-disc [&_.ProseMirror_ul]:ml-4 [&_.ProseMirror_ol]:list-decimal [&_.ProseMirror_ol]:ml-4">
         <EditorContent editor={editor} placeholder={placeholder} />
       </div>
     </div>

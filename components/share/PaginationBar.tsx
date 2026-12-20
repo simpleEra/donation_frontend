@@ -30,14 +30,14 @@ export function PaginationBar({ page, totalPages, total, limit, onPageChange }: 
   const rangeEnd = Math.min(total, page * limit);
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4">
+    <nav aria-label="Pagination" className="flex flex-col items-center justify-between gap-3 pt-4 sm:flex-row">
       <p className="text-sm text-muted-foreground">
-        Showing <span className="font-medium">{rangeStart}</span>–
-        <span className="font-medium">{rangeEnd}</span> of{" "}
-        <span className="font-medium">{total}</span>
+        Showing <span className="font-medium text-foreground">{rangeStart}</span>–
+        <span className="font-medium text-foreground">{rangeEnd}</span> of{" "}
+        <span className="font-medium text-foreground">{total}</span>
       </p>
 
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center justify-center gap-1">
         <Button
           variant="outline"
           size="icon"
@@ -51,16 +51,17 @@ export function PaginationBar({ page, totalPages, total, limit, onPageChange }: 
 
         {buildRange(page, totalPages).map((p, i) =>
           p === "..." ? (
-            <span key={`dots-${i}`} className="px-2 text-sm text-muted-foreground">
-              ...
+            <span key={`dots-${i}`} className="px-1.5 text-sm text-muted-foreground" aria-hidden>
+              …
             </span>
           ) : (
             <Button
               key={p}
-              variant={p === page ? "default" : "outline"}
+              variant={p === page ? "default" : "ghost"}
               size="sm"
               onClick={() => onPageChange(p as number)}
-              className="h-8 min-w-[32px] px-2"
+              aria-current={p === page ? "page" : undefined}
+              className="h-8 min-w-8 px-2 tabular-nums"
             >
               {p}
             </Button>
@@ -78,6 +79,6 @@ export function PaginationBar({ page, totalPages, total, limit, onPageChange }: 
           <ChevronRight className="h-4 w-4" />
         </Button>
       </div>
-    </div>
+    </nav>
   );
 }

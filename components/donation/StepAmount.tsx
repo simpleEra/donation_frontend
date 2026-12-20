@@ -36,10 +36,10 @@ export function StepAmount({
   }
 
   return (
-    <div className="bg-white rounded-2xl p-8 sm:p-12 border border-border/50 space-y-8">
+    <div className="bg-white rounded-2xl p-6 sm:p-10 border border-border/70 shadow-sm space-y-8">
       <div>
-        <h1 className="text-4xl font-bold text-foreground mb-2">How much would you like to donate?</h1>
-        <p className="text-lg text-foreground/60">Every contribution makes a real difference</p>
+        <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">How much would you like to donate?</h2>
+        <p className="text-base sm:text-lg text-foreground/60">Every contribution makes a real difference</p>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -47,10 +47,10 @@ export function StepAmount({
           <button
             key={amt}
             onClick={() => handlePresetClick(amt)}
-            className={`p-6 rounded-xl border-2 transition-all text-center font-bold text-lg ${
+            className={`p-5 sm:p-6 rounded-xl border transition-all duration-200 text-center font-bold text-lg tabular-nums active:scale-[0.98] ${
               amount === amt.toString()
-                ? 'border-primary bg-primary/5 text-primary'
-                : 'border-border hover:border-primary/50 text-foreground'
+                ? 'border-primary bg-primary/5 text-primary ring-4 ring-primary/10'
+                : 'border-border hover:border-primary/40 hover:bg-primary/[0.03] text-foreground'
             }`}
           >
             {(amt / 1000).toFixed(1)}K
@@ -59,14 +59,14 @@ export function StepAmount({
       </div>
 
       <div className="space-y-2">
-        <label className="block text-foreground font-semibold">Or enter a custom amount</label>
+        <label className="block text-sm font-medium text-foreground">Or enter a custom amount</label>
         <div className="relative">
           <input
             type="number"
             value={customAmount}
             onChange={(e) => onCustomAmountChange(e.target.value)}
             placeholder="Enter amount"
-            className="w-full px-4 py-4 border-2 border-border rounded-xl focus:border-primary focus:outline-none text-foreground font-semibold"
+            className="w-full px-4 py-4 border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 text-foreground font-semibold"
           />
         </div>
       </div>
@@ -78,8 +78,8 @@ export function StepAmount({
         </div>
       )}
 
-      <Button onClick={handleNext} size="lg" className="w-full bg-primary hover:bg-primary/90 rounded-lg h-12 font-semibold">
-        Continue <ArrowRight className="w-4 h-4 ml-2" />
+      <Button onClick={handleNext} size="lg" className="w-full rounded-xl h-12 font-semibold">
+        Continue <ArrowRight className="w-4 h-4" />
       </Button>
     </div>
   )

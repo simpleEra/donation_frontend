@@ -70,15 +70,15 @@ export function ItemDonationForm() {
 
   if (completed) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-primary/5 to-secondary/5 px-4">
-        <div className="max-w-md w-full bg-white rounded-2xl p-8 sm:p-12 text-center border border-border/50">
+      <div className="min-h-[50vh] flex items-center justify-center bg-transparent px-4">
+        <div className="max-w-md w-full bg-white rounded-3xl p-8 sm:p-12 text-center border border-border/70 shadow-xl shadow-primary/10 animate-in fade-in-0 zoom-in-95 duration-500">
           <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
             <Check className="w-10 h-10 text-green-600" />
           </div>
           <h1 className="text-3xl font-bold text-foreground mb-3">Thank You!</h1>
           <p className="text-lg text-foreground/70 mb-2">Your {itemName} donation has been registered.</p>
           <p className="text-foreground/60 mb-8">Our team will contact you shortly to arrange pickup.</p>
-          <Button asChild className="w-full bg-primary hover:bg-primary/90 rounded-lg h-12 font-semibold">
+          <Button asChild className="w-full rounded-xl h-12 font-semibold">
             <Link href="/campaigns">Browse Campaigns</Link>
           </Button>
         </div>
@@ -87,14 +87,14 @@ export function ItemDonationForm() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-primary/5 to-secondary/5 px-4 sm:px-6 lg:px-8 py-12">
+    <div className="pb-4">
       <div className="max-w-3xl mx-auto">
         {/* Progress Bar */}
-        <div className="mb-12">
-          <div className="flex items-center justify-between mb-4">
+        <div className="mb-8 sm:mb-10">
+          <div className="flex items-center justify-between gap-2 mb-3">
             {[1, 2, 3, 4, 5].map(num => (
-              <div key={num} className="flex-1 mx-2">
-                <div className={`h-2 rounded-full transition-colors ${
+              <div key={num} className="flex-1">
+                <div className={`h-1.5 rounded-full transition-colors duration-500 ${
                   num <= step ? 'bg-primary' : 'bg-muted'
                 }`} />
               </div>
@@ -111,10 +111,10 @@ export function ItemDonationForm() {
 
         {/* Step 1: Choose Campaign */}
         {step === 1 && (
-          <div className="bg-white rounded-2xl p-8 sm:p-12 border border-border/50 space-y-8">
+          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-border/70 shadow-sm space-y-8">
             <div>
-              <h1 className="text-4xl font-bold text-foreground mb-2">Donate to a campaign</h1>
-              <p className="text-lg text-foreground/60">
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Donate to a campaign</h2>
+              <p className="text-base sm:text-lg text-foreground/60">
                 Pick a campaign and choose an item from its Items You Can Donate list.
               </p>
             </div>
@@ -126,9 +126,9 @@ export function ItemDonationForm() {
               </p>
             </div>
 
-            <Button asChild size="lg" className="w-full bg-primary hover:bg-primary/90 rounded-lg h-12 font-semibold">
+            <Button asChild size="lg" className="w-full rounded-xl h-12 font-semibold">
               <Link href="/campaigns">
-                Browse Campaigns <ArrowRight className="w-4 h-4 ml-2" />
+                Browse Campaigns <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>
           </div>
@@ -136,41 +136,41 @@ export function ItemDonationForm() {
 
         {/* Step 2: Item Details */}
         {step === 2 && (
-          <div className="bg-white rounded-2xl p-8 sm:p-12 border border-border/50 space-y-8">
+          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-border/70 shadow-sm space-y-8">
             <div>
-              <h1 className="text-4xl font-bold text-foreground mb-2">Tell us about the items</h1>
-              <p className="text-lg text-foreground/60">Provide details to help recipients prepare</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Tell us about the items</h2>
+              <p className="text-base sm:text-lg text-foreground/60">Provide details to help recipients prepare</p>
             </div>
 
             <div className="space-y-5">
               <div>
-                <label className="block text-foreground font-semibold mb-2">Item Name</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Item Name</label>
                 <input
                   type="text"
                   value={itemName}
                   onChange={(e) => setItemName(e.target.value)}
                   placeholder="e.g., Winter Jackets, Textbooks"
-                  className="w-full px-4 py-3 border-2 border-border rounded-xl focus:border-primary focus:outline-none text-foreground"
+                  className="w-full px-4 py-3 border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 text-foreground"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-foreground font-semibold mb-2">Quantity</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">Quantity</label>
                   <input
                     type="number"
                     value={quantity}
                     onChange={(e) => setQuantity(e.target.value)}
                     placeholder="Number of items"
-                    className="w-full px-4 py-3 border-2 border-border rounded-xl focus:border-primary focus:outline-none text-foreground"
+                    className="w-full px-4 py-3 border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 text-foreground"
                   />
                 </div>
                 <div>
-                  <label className="block text-foreground font-semibold mb-2">Condition</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">Condition</label>
                   <select
                     value={condition}
                     onChange={(e) => setCondition(e.target.value)}
-                    className="w-full px-4 py-3 border-2 border-border rounded-xl focus:border-primary focus:outline-none text-foreground"
+                    className="w-full px-4 py-3 border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 text-foreground"
                   >
                     {conditions.map(cond => (
                       <option key={cond.id} value={cond.id}>{cond.label}</option>
@@ -180,18 +180,18 @@ export function ItemDonationForm() {
               </div>
 
               <div>
-                <label className="block text-foreground font-semibold mb-2">Description (Optional)</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Description (Optional)</label>
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Add any additional details about the items..."
                   rows={4}
-                  className="w-full px-4 py-3 border-2 border-border rounded-xl focus:border-primary focus:outline-none text-foreground resize-none"
+                  className="w-full px-4 py-3 border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 text-foreground resize-none"
                 />
               </div>
 
               <div>
-                <label className="block text-foreground font-semibold mb-2">Add Photos (Optional)</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Add Photos (Optional)</label>
                 <div className="border-2 border-dashed border-border rounded-xl p-8 text-center hover:border-primary/50 transition-colors cursor-pointer">
                   <Upload className="w-8 h-8 text-foreground/40 mx-auto mb-2" />
                   <p className="text-foreground/60">Click to upload photos of your items</p>
@@ -201,11 +201,11 @@ export function ItemDonationForm() {
             </div>
 
             <div className="flex gap-3">
-              <Button onClick={() => setStep(1)} variant="outline" size="lg" className="flex-1 rounded-lg h-12 font-semibold">
+              <Button onClick={() => setStep(1)} variant="outline" size="lg" className="flex-1 rounded-xl h-12 font-semibold">
                 Back
               </Button>
-              <Button onClick={handleNext} size="lg" className="flex-1 bg-primary hover:bg-primary/90 rounded-lg h-12 font-semibold">
-                Continue <ArrowRight className="w-4 h-4 ml-2" />
+              <Button onClick={handleNext} size="lg" className="flex-1 rounded-xl h-12 font-semibold">
+                Continue <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>
@@ -213,10 +213,10 @@ export function ItemDonationForm() {
 
         {/* Step 3: Pickup Details */}
         {step === 3 && (
-          <div className="bg-white rounded-2xl p-8 sm:p-12 border border-border/50 space-y-8">
+          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-border/70 shadow-sm space-y-8">
             <div>
-              <h1 className="text-4xl font-bold text-foreground mb-2">Pickup Information</h1>
-              <p className="text-lg text-foreground/60">When and where can we collect the items?</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Pickup Information</h2>
+              <p className="text-base sm:text-lg text-foreground/60">When and where can we collect the items?</p>
             </div>
 
             <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 flex items-start gap-3">
@@ -229,44 +229,44 @@ export function ItemDonationForm() {
 
             <div className="space-y-5">
               <div>
-                <label className="block text-foreground font-semibold mb-2">Pickup Address</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Pickup Address</label>
                 <textarea
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="Enter complete pickup address"
                   rows={3}
-                  className="w-full px-4 py-3 border-2 border-border rounded-xl focus:border-primary focus:outline-none text-foreground resize-none"
+                  className="w-full px-4 py-3 border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 text-foreground resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-foreground font-semibold mb-2">Preferred Date</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">Preferred Date</label>
                   <input
                     type="date"
                     value={preferredDate}
                     onChange={(e) => setPreferredDate(e.target.value)}
-                    className="w-full px-4 py-3 border-2 border-border rounded-xl focus:border-primary focus:outline-none text-foreground"
+                    className="w-full px-4 py-3 border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 text-foreground"
                   />
                 </div>
                 <div>
-                  <label className="block text-foreground font-semibold mb-2">Preferred Time</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">Preferred Time</label>
                   <input
                     type="time"
                     value={preferredTime}
                     onChange={(e) => setPreferredTime(e.target.value)}
-                    className="w-full px-4 py-3 border-2 border-border rounded-xl focus:border-primary focus:outline-none text-foreground"
+                    className="w-full px-4 py-3 border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 text-foreground"
                   />
                 </div>
               </div>
             </div>
 
             <div className="flex gap-3">
-              <Button onClick={() => setStep(2)} variant="outline" size="lg" className="flex-1 rounded-lg h-12 font-semibold">
+              <Button onClick={() => setStep(2)} variant="outline" size="lg" className="flex-1 rounded-xl h-12 font-semibold">
                 Back
               </Button>
-              <Button onClick={handleNext} size="lg" className="flex-1 bg-primary hover:bg-primary/90 rounded-lg h-12 font-semibold">
-                Continue <ArrowRight className="w-4 h-4 ml-2" />
+              <Button onClick={handleNext} size="lg" className="flex-1 rounded-xl h-12 font-semibold">
+                Continue <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>
@@ -274,32 +274,32 @@ export function ItemDonationForm() {
 
         {/* Step 4: Contact Information */}
         {step === 4 && (
-          <div className="bg-white rounded-2xl p-8 sm:p-12 border border-border/50 space-y-8">
+          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-border/70 shadow-sm space-y-8">
             <div>
-              <h1 className="text-4xl font-bold text-foreground mb-2">Your Contact Information</h1>
-              <p className="text-lg text-foreground/60">We&apos;ll use this to coordinate pickup</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Your Contact Information</h2>
+              <p className="text-base sm:text-lg text-foreground/60">We&apos;ll use this to coordinate pickup</p>
             </div>
 
             <div className="space-y-5">
               <div>
-                <label className="block text-foreground font-semibold mb-2">Full Name</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Full Name</label>
                 <input
                   type="text"
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
                   placeholder="Your full name"
-                  className="w-full px-4 py-3 border-2 border-border rounded-xl focus:border-primary focus:outline-none text-foreground"
+                  className="w-full px-4 py-3 border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 text-foreground"
                 />
               </div>
 
               <div>
-                <label className="block text-foreground font-semibold mb-2">Phone Number</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Phone Number</label>
                 <input
                   type="tel"
                   value={contactPhone}
                   onChange={(e) => setContactPhone(e.target.value)}
                   placeholder="+880 1XXX XXXXXX"
-                  className="w-full px-4 py-3 border-2 border-border rounded-xl focus:border-primary focus:outline-none text-foreground"
+                  className="w-full px-4 py-3 border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 text-foreground"
                 />
               </div>
 
@@ -313,11 +313,11 @@ export function ItemDonationForm() {
             </div>
 
             <div className="flex gap-3">
-              <Button onClick={() => setStep(3)} variant="outline" size="lg" className="flex-1 rounded-lg h-12 font-semibold">
+              <Button onClick={() => setStep(3)} variant="outline" size="lg" className="flex-1 rounded-xl h-12 font-semibold">
                 Back
               </Button>
-              <Button onClick={handleNext} size="lg" className="flex-1 bg-primary hover:bg-primary/90 rounded-lg h-12 font-semibold">
-                Review <ArrowRight className="w-4 h-4 ml-2" />
+              <Button onClick={handleNext} size="lg" className="flex-1 rounded-xl h-12 font-semibold">
+                Review <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>
@@ -325,14 +325,14 @@ export function ItemDonationForm() {
 
         {/* Step 5: Review & Confirm */}
         {step === 5 && (
-          <div className="bg-white rounded-2xl p-8 sm:p-12 border border-border/50 space-y-8">
+          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-border/70 shadow-sm space-y-8">
             <div>
-              <h1 className="text-4xl font-bold text-foreground mb-2">Review Your Donation</h1>
-              <p className="text-lg text-foreground/60">Please verify all details before submitting</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Review Your Donation</h2>
+              <p className="text-base sm:text-lg text-foreground/60">Please verify all details before submitting</p>
             </div>
 
             <div className="space-y-4">
-              <div className="p-6 rounded-xl bg-gradient-to-r from-primary/10 to-secondary/10 border border-border/50">
+              <div className="p-6 rounded-xl bg-gradient-to-r from-primary/10 to-primary/5 border border-border/50">
                 <p className="text-sm text-foreground/60 mb-2">Item Summary</p>
                 <div className="space-y-2">
                   <p className="text-xl font-bold text-primary">{itemName}</p>
@@ -368,17 +368,17 @@ export function ItemDonationForm() {
             </div>
 
             <div className="flex gap-3">
-              <Button onClick={() => setStep(4)} variant="outline" size="lg" className="flex-1 rounded-lg h-12 font-semibold">
+              <Button onClick={() => setStep(4)} variant="outline" size="lg" className="flex-1 rounded-xl h-12 font-semibold">
                 Back
               </Button>
-              <Button onClick={handleSubmit} size="lg" className="flex-1 bg-primary hover:bg-primary/90 rounded-lg h-12 font-semibold">
-                <Check className="w-4 h-4 mr-2" />
+              <Button onClick={handleSubmit} size="lg" className="flex-1 rounded-xl h-12 font-semibold">
+                <Check className="w-4 h-4" />
                 Submit Donation
               </Button>
             </div>
           </div>
         )}
       </div>
-    </main>
+    </div>
   )
 }

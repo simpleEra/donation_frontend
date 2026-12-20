@@ -3,6 +3,8 @@
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { MapPin, Clock, Truck, CheckCircle, Award, Navigation, Phone } from 'lucide-react'
+import { PageHeader } from '@/components/dashboard/page-header'
+import { StatusBadge } from '@/components/dashboard/status-badge'
 
 export default function VolunteerDashboard() {
   const nearbyPickups = [
@@ -49,48 +51,45 @@ export default function VolunteerDashboard() {
   ]
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-foreground">Nearby Pickups</h1>
-        <p className="text-muted-foreground mt-2">Available donation pickups near you</p>
-      </div>
+      <PageHeader title="Nearby Pickups" description="Available donation pickups near you" icon={MapPin} />
 
       {/* Stats */}
-      <div className="grid md:grid-cols-4 gap-6">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat, idx) => {
           const StatIcon = stat.icon
           return (
-            <Card key={idx} className="p-6">
-              <div className="flex items-center justify-between mb-2">
-                <div className="p-2 bg-secondary/10 rounded-lg">
-                  <StatIcon className="w-5 h-5 text-secondary" />
+            <Card key={idx} className="gap-0 p-5">
+              <div className="mb-3 flex items-center justify-between">
+                <div className="flex size-9 items-center justify-center rounded-lg bg-primary/10">
+                  <StatIcon className="size-[18px] text-primary" />
                 </div>
               </div>
-              <h3 className="text-sm text-muted-foreground mb-1">{stat.label}</h3>
-              <p className="text-2xl font-bold text-foreground">{stat.value}</p>
+              <h3 className="mb-1 text-sm font-medium text-muted-foreground">{stat.label}</h3>
+              <p className="text-2xl font-semibold tracking-tight text-foreground">{stat.value}</p>
             </Card>
           )
         })}
       </div>
 
       {/* Filter and Sort */}
-      <Card className="p-6">
-        <div className="flex flex-col md:flex-row gap-4 items-start md:items-center">
-          <div className="flex gap-2">
+      <Card className="gap-0 p-4">
+        <div className="flex flex-col items-start gap-3 md:flex-row md:items-center">
+          <div className="flex flex-wrap gap-2">
             {['All', 'Nearby', 'Assigned', 'High Priority'].map((filter) => (
               <Button
                 key={filter}
                 variant={filter === 'All' ? 'default' : 'outline'}
                 size="sm"
-                className={filter === 'All' ? 'bg-secondary hover:bg-secondary/90' : ''}
+                className="rounded-full"
               >
                 {filter}
               </Button>
             ))}
           </div>
-          <div className="ml-auto">
-            <select className="px-3 py-2 border border-border rounded-lg bg-background text-sm text-foreground">
+          <div className="md:ml-auto">
+            <select className="h-9 rounded-lg border border-input bg-background px-3 text-sm text-foreground shadow-xs outline-none focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15">
               <option>Sort by Distance</option>
               <option>Sort by Time</option>
               <option>Sort by Priority</option>
@@ -100,47 +99,35 @@ export default function VolunteerDashboard() {
       </Card>
 
       {/* Pickup Cards */}
-      <div className="space-y-6">
+      <div className="space-y-4">
         {nearbyPickups.map((pickup) => (
-          <Card key={pickup.id} className="p-6 hover:shadow-lg transition-shadow">
+          <Card key={pickup.id} className="gap-0 p-5 transition-all hover:border-primary/25 hover:shadow-md sm:p-6">
             <div className="flex flex-col lg:flex-row gap-6 items-start">
               {/* Left Section */}
               <div className="flex-1 min-w-0">
-                <div className="flex items-start justify-between gap-2 mb-4">
+                <div className="mb-4 flex flex-col items-start justify-between gap-3 sm:flex-row">
                   <div>
-                    <h3 className="text-lg font-bold text-foreground">{pickup.donor}</h3>
+                    <h3 className="text-base font-semibold text-foreground">{pickup.donor}</h3>
                     <p className="text-sm text-muted-foreground">{pickup.items}</p>
                   </div>
-                  <div className="flex gap-2">
-                    <span className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${
-                      pickup.priority === 'High'
-                        ? 'bg-red-100 text-red-800'
-                        : 'bg-blue-100 text-blue-800'
-                    }`}>
-                      {pickup.priority} Priority
-                    </span>
-                    <span className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${
-                      pickup.status === 'Available'
-                        ? 'bg-green-100 text-green-800'
-                        : 'bg-yellow-100 text-yellow-800'
-                    }`}>
-                      {pickup.status}
-                    </span>
+                  <div className="flex flex-wrap gap-2">
+                    <StatusBadge status={pickup.priority} label={`${pickup.priority} Priority`} tone={pickup.priority === 'High' ? 'rose' : 'blue'} />
+                    <StatusBadge status={pickup.status} tone={pickup.status === 'Available' ? 'emerald' : 'amber'} />
                   </div>
                 </div>
 
                 {/* Details Grid */}
-                <div className="grid md:grid-cols-2 gap-4 mb-4">
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <MapPin className="w-4 h-4" />
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="flex items-start gap-2.5 text-muted-foreground">
+                    <MapPin className="mt-0.5 size-4 shrink-0" />
                     <div>
                       <p className="text-xs text-muted-foreground">Location</p>
                       <p className="text-sm font-semibold text-foreground">{pickup.location}</p>
                       <p className="text-xs text-muted-foreground">{pickup.distance}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <Clock className="w-4 h-4" />
+                  <div className="flex items-start gap-2.5 text-muted-foreground">
+                    <Clock className="mt-0.5 size-4 shrink-0" />
                     <div>
                       <p className="text-xs text-muted-foreground">Scheduled</p>
                       <p className="text-sm font-semibold text-foreground">{pickup.scheduled}</p>
@@ -151,11 +138,11 @@ export default function VolunteerDashboard() {
 
               {/* Right Section - Actions */}
               <div className="w-full lg:w-48 flex flex-col gap-3">
-                <Button className="w-full bg-secondary hover:bg-secondary/90 gap-2">
+                <Button className="w-full">
                   <Navigation className="w-4 h-4" />
                   Get Directions
                 </Button>
-                <Button variant="outline" className="w-full gap-2">
+                <Button variant="outline" className="w-full">
                   <Phone className="w-4 h-4" />
                   Call Donor
                 </Button>
@@ -165,7 +152,7 @@ export default function VolunteerDashboard() {
                   </Button>
                 )}
                 {pickup.status === 'Assigned' && (
-                  <Button className="w-full bg-green-600 hover:bg-green-700">
+                  <Button className="w-full">
                     Mark Collected
                   </Button>
                 )}
@@ -176,24 +163,24 @@ export default function VolunteerDashboard() {
       </div>
 
       {/* Impact Stats */}
-      <Card className="p-6 bg-gradient-to-br from-secondary/5 to-primary/5">
-        <h2 className="text-lg font-bold text-foreground mb-4">Your Impact This Month</h2>
-        <div className="grid md:grid-cols-4 gap-6">
+      <Card className="gap-0 border-primary/15 bg-gradient-to-br from-primary/5 to-transparent p-6">
+        <h2 className="mb-5 text-base font-semibold text-foreground">Your Impact This Month</h2>
+        <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
           <div className="text-center">
-            <p className="text-3xl font-bold text-secondary mb-2">120</p>
-            <p className="text-muted-foreground">Items Collected</p>
+            <p className="mb-1 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">120</p>
+            <p className="text-sm text-muted-foreground">Items Collected</p>
           </div>
           <div className="text-center">
-            <p className="text-3xl font-bold text-secondary mb-2">850+</p>
-            <p className="text-muted-foreground">Beneficiaries</p>
+            <p className="mb-1 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">850+</p>
+            <p className="text-sm text-muted-foreground">Beneficiaries</p>
           </div>
           <div className="text-center">
-            <p className="text-3xl font-bold text-secondary mb-2">48</p>
-            <p className="text-muted-foreground">Hours Served</p>
+            <p className="mb-1 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">48</p>
+            <p className="text-sm text-muted-foreground">Hours Served</p>
           </div>
           <div className="text-center">
-            <p className="text-3xl font-bold text-secondary mb-2">⭐ 4.8</p>
-            <p className="text-muted-foreground">Average Rating</p>
+            <p className="mb-1 text-2xl font-semibold tracking-tight text-primary sm:text-3xl">⭐ 4.8</p>
+            <p className="text-sm text-muted-foreground">Average Rating</p>
           </div>
         </div>
       </Card>

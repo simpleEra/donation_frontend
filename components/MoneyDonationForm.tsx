@@ -112,7 +112,7 @@ export function MoneyDonationForm() {
   // loading
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-primary/5 to-secondary/5">
+      <div className="min-h-[50vh] flex items-center justify-center bg-transparent">
         <div className="text-center">
           <Loader2 className="w-12 h-12 animate-spin text-primary mx-auto mb-4" />
           <p className="text-foreground/70">Loading campaigns...</p>
@@ -123,7 +123,7 @@ export function MoneyDonationForm() {
 
   if (isError) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-primary/5 to-secondary/5 px-4">
+      <div className="min-h-[50vh] flex items-center justify-center bg-transparent px-4">
         <div className="max-w-md w-full bg-white rounded-2xl p-8 text-center border border-border/50">
           <div className="w-20 h-20 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-6">
             <AlertCircle className="w-10 h-10 text-red-600" />
@@ -141,20 +141,20 @@ export function MoneyDonationForm() {
 
  
   return (
-    <main className="min-h-screen bg-gradient-to-b from-primary/5 to-secondary/5 px-4 sm:px-6 lg:px-8 py-12">
+    <div className="pb-4">
       <div className="max-w-3xl mx-auto">
         {/* Progress Bar */}
-        <div className="mb-12">
-          <div className="flex items-center justify-between mb-4">
+        <div className="mb-8 sm:mb-10">
+          <div className="flex items-center justify-between gap-2 mb-3">
             {[1, 2, 3].map(num => (
-              <div key={num} className="flex-1 mx-2">
-                <div className={`h-2 rounded-full transition-colors ${
+              <div key={num} className="flex-1">
+                <div className={`h-1.5 rounded-full transition-colors duration-500 ${
                   num <= step ? 'bg-primary' : 'bg-muted'
                 }`} />
               </div>
             ))}
           </div>
-          <div className="flex justify-between text-sm text-foreground/60 font-medium">
+          <div className="flex justify-between text-xs sm:text-sm text-foreground/60 font-medium">
             <span>Amount</span>
             <span>Details</span>
             <span>Confirm</span>
@@ -163,10 +163,10 @@ export function MoneyDonationForm() {
 
         {/* Step 1: Amount */}
         {step === 1 && (
-          <div className="bg-white rounded-2xl p-8 sm:p-12 border border-border/50 space-y-8">
+          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-border/70 shadow-sm space-y-8">
             <div>
-              <h1 className="text-4xl font-bold text-foreground mb-2">How much would you like to donate?</h1>
-              <p className="text-lg text-foreground/60">Every contribution makes a real difference</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">How much would you like to donate?</h2>
+              <p className="text-base sm:text-lg text-foreground/60">Every contribution makes a real difference</p>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -177,10 +177,10 @@ export function MoneyDonationForm() {
                     setAmount(amt.toString())
                     setCustomAmount('')
                   }}
-                  className={`p-6 rounded-xl border-2 transition-all text-center font-bold text-lg ${
+                  className={`p-5 sm:p-6 rounded-xl border transition-all duration-200 text-center font-bold text-lg tabular-nums active:scale-[0.98] ${
                     amount === amt.toString()
-                      ? 'border-primary bg-primary/5 text-primary'
-                      : 'border-border hover:border-primary/50 text-foreground'
+                      ? 'border-primary bg-primary/5 text-primary ring-4 ring-primary/10'
+                      : 'border-border hover:border-primary/40 hover:bg-primary/[0.03] text-foreground'
                   }`}
                 >
                   {(amt / 1000).toFixed(1)}K
@@ -189,7 +189,7 @@ export function MoneyDonationForm() {
             </div>
 
             <div className="space-y-2">
-              <label className="block text-foreground font-semibold">Or enter a custom amount</label>
+              <label className="block text-sm font-medium text-foreground">Or enter a custom amount</label>
               <div className="relative">
                 <input
                   type="number"
@@ -199,7 +199,7 @@ export function MoneyDonationForm() {
                     setAmount('')
                   }}
                   placeholder="Enter amount"
-                  className="w-full px-4 py-4 border-2 border-border rounded-xl focus:border-primary focus:outline-none text-foreground font-semibold"
+                  className="w-full px-4 py-4 border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 text-foreground font-semibold"
                 />
               </div>
             </div>
@@ -211,23 +211,23 @@ export function MoneyDonationForm() {
               </div>
             )}
 
-            <Button onClick={handleNext} size="lg" className="w-full bg-primary hover:bg-primary/90 rounded-lg h-12 font-semibold">
-              Continue <ArrowRight className="w-4 h-4 ml-2" />
+            <Button onClick={handleNext} size="lg" className="w-full rounded-xl h-12 font-semibold">
+              Continue <ArrowRight className="w-4 h-4" />
             </Button>
           </div>
         )}
 
         {/* Step 2: Personal Details */}
         {step === 2 && (
-          <div className="bg-white rounded-2xl p-8 sm:p-12 border border-border/50 space-y-8">
+          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-border/70 shadow-sm space-y-8">
             <div>
-              <h1 className="text-4xl font-bold text-foreground mb-2">Donation Details</h1>
-              <p className="text-lg text-foreground/60">Please provide your contact information</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Donation Details</h2>
+              <p className="text-base sm:text-lg text-foreground/60">Please provide your contact information</p>
             </div>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-foreground font-semibold mb-2">Full Name</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Full Name</label>
                 <div className="relative">
                   <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-foreground/40" />
                   <input
@@ -235,13 +235,13 @@ export function MoneyDonationForm() {
                     value={donorName}
                     onChange={(e) => setDonorName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full pl-12 pr-4 py-4 border-2 border-border rounded-xl focus:border-primary focus:outline-none text-foreground"
+                    className="w-full pl-12 pr-4 py-4 border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 text-foreground"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-foreground font-semibold mb-2">Email Address</label>
+                <label className="block text-sm font-medium text-foreground mb-2">Email Address</label>
                 <div className="relative">
                   <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-foreground/40" />
                   <input
@@ -249,18 +249,18 @@ export function MoneyDonationForm() {
                     value={donorEmail}
                     onChange={(e) => setDonorEmail(e.target.value)}
                     placeholder="your@email.com"
-                    className="w-full pl-12 pr-4 py-4 border-2 border-border rounded-xl focus:border-primary focus:outline-none text-foreground"
+                    className="w-full pl-12 pr-4 py-4 border border-input bg-background rounded-xl shadow-xs outline-none transition-[border-color,box-shadow] hover:border-foreground/20 focus:border-primary focus:ring-4 focus:ring-primary/15 text-foreground"
                   />
                 </div>
               </div>
             </div>
 
             <div className="flex gap-3">
-              <Button onClick={() => setStep(1)} variant="outline" size="lg" className="flex-1 rounded-lg h-12 font-semibold">
+              <Button onClick={() => setStep(1)} variant="outline" size="lg" className="flex-1 rounded-xl h-12 font-semibold">
                 Back
               </Button>
-              <Button onClick={handleNext} size="lg" className="flex-1 bg-primary hover:bg-primary/90 rounded-lg h-12 font-semibold">
-                Review <ArrowRight className="w-4 h-4 ml-2" />
+              <Button onClick={handleNext} size="lg" className="flex-1 rounded-xl h-12 font-semibold">
+                Review <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>
@@ -268,14 +268,14 @@ export function MoneyDonationForm() {
 
         {/* Step 3: Confirm & Submit */}
         {step === 3 && (
-          <div className="bg-white rounded-2xl p-8 sm:p-12 border border-border/50 space-y-8">
+          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-border/70 shadow-sm space-y-8">
             <div>
-              <h1 className="text-4xl font-bold text-foreground mb-2">Confirm Your Donation</h1>
-              <p className="text-lg text-foreground/60">Please review your donation details</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Confirm Your Donation</h2>
+              <p className="text-base sm:text-lg text-foreground/60">Please review your donation details</p>
             </div>
 
             <div className="space-y-4">
-              <div className="p-6 rounded-xl bg-gradient-to-r from-primary/10 to-secondary/10 border border-border/50">
+              <div className="p-6 rounded-xl bg-gradient-to-r from-primary/10 to-primary/5 border border-border/50">
                 <p className="text-sm text-foreground/60 mb-2">Donation Amount</p>
                 <p className="text-4xl font-bold text-primary">{finalAmount.toLocaleString()}</p>
               </div>
@@ -300,6 +300,7 @@ export function MoneyDonationForm() {
                           src={selectedCampaignData.image}
                           alt={selectedCampaignData.title}
                           fill
+                          sizes="64px"
                           className="object-cover"
                         />
                       </div>
@@ -324,19 +325,19 @@ export function MoneyDonationForm() {
             </div>
 
             <div className="flex gap-3">
-              <Button onClick={() => setStep(2)} variant="outline" size="lg" className="flex-1 rounded-lg h-12 font-semibold">
+              <Button onClick={() => setStep(2)} variant="outline" size="lg" className="flex-1 rounded-xl h-12 font-semibold">
                 Back
               </Button>
               <Button 
                 onClick={handleSubmit} 
                 size="lg" 
                 disabled={isSubmitting}
-                className="flex-1 bg-primary hover:bg-primary/90 rounded-lg h-12 font-semibold disabled:opacity-70"
+                className="flex-1 rounded-xl h-12 font-semibold disabled:opacity-70"
               >
                 {isSubmitting ? (
                   <Loader2 className="w-5 h-5 animate-spin mr-2" />
                 ) : (
-                  <Heart className="w-4 h-4 mr-2" />
+                  <Heart className="w-4 h-4" />
                 )}
                 {isSubmitting ? 'Processing...' : 'Confirm Donation'}
               </Button>
@@ -344,6 +345,6 @@ export function MoneyDonationForm() {
           </div>
         )}
       </div>
-    </main>
+    </div>
   )
 }

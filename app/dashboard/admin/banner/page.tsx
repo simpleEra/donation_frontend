@@ -26,12 +26,16 @@ import {
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LANG_LABELS, SUPPORTED_LANGS, DEFAULT_LANG, type Lang } from "@/lib/i18n/config";
 import { Flag } from "@/lib/i18n/Flag";
 import { PaginationBar } from "@/components/share/PaginationBar";
 
-import { Loader2, Pencil, Trash2, CheckCircle, XCircle, Plus, ImagePlus, Search } from "lucide-react";
+import { Loader2, Pencil, Trash2, CheckCircle, Plus, ImagePlus, Image as ImageIcon } from "lucide-react";
+import { PageHeader } from "@/components/dashboard/page-header";
+import { SearchInput } from "@/components/dashboard/search-input";
+import { StatusBadge } from "@/components/dashboard/status-badge";
+import { EmptyState } from "@/components/dashboard/empty-state";
+import { DataCard, DataCardFooter } from "@/components/dashboard/data-card";
 
 interface BannerTranslationRow {
   lang: Lang;
@@ -291,33 +295,26 @@ export default function BannerManagement() {
   );
 
   return (
-    <div className="container mx-auto py-8 px-4 md:px-6">
-      <Card className="border shadow-sm">
-        <CardHeader className="pb-4">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div>
-              <CardTitle className="text-2xl font-bold">Banner Management</CardTitle>
-              <p className="text-sm text-muted-foreground mt-1">
-                Manage your website banners, create, edit, and set active banners
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
-              <div className="relative">
-                <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="Search banners…"
-                  className="pl-8 w-full sm:w-64"
-                  value={searchInput}
-                  onChange={(e) => setSearchInput(e.target.value)}
-                />
-              </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Banner Management"
+        description="Manage your website banners, create, edit, and set active banners"
+        icon={ImageIcon}
+        badge={meta ? `${meta.total} total` : undefined}
+        actions={
+          <>
+            <SearchInput
+              value={searchInput}
+              onChange={setSearchInput}
+              placeholder="Search banners…"
+            />
           <Dialog open={isCreateModalOpen} onOpenChange={(open) => {
             if (!open) resetForm();
             setIsCreateModalOpen(open);
           }}>
             <DialogTrigger asChild>
-              <Button className="gap-2">
-                <Plus className="h-4 w-4" />
+              <Button className="shrink-0">
+                <Plus className="size-4" />
                 Create Banner
               </Button>
             </DialogTrigger>
@@ -367,24 +364,28 @@ export default function BannerManagement() {
               </form>
             </DialogContent>
           </Dialog>
-            </div>
-          </div>
-        </CardHeader>
+          </>
+        }
+      />
 
-        <CardContent>
+      <DataCard>
           {banners.length === 0 ? (
-            <div className="text-center py-12">
-              <div className="text-muted-foreground mb-4">No banners found</div>
-              <Button variant="outline" onClick={() => setIsCreateModalOpen(true)}>
-                <Plus className="h-4 w-4 mr-2" />
-                Create your first banner
-              </Button>
-            </div>
+            <EmptyState
+              icon={ImageIcon}
+              title="No banners found"
+              description={search ? `No matches for "${search}".` : "Create a banner to feature it on the homepage."}
+              action={
+                <Button variant="outline" onClick={() => setIsCreateModalOpen(true)}>
+                  <Plus className="size-4" />
+                  Create your first banner
+                </Button>
+              }
+            />
           ) : (
-            <div className="rounded-md border overflow-x-auto">
-              <Table>
+            <div>
+              <Table className="min-w-[760px]">
                 <TableHeader>
-                  <TableRow className="bg-muted/50">
+                  <TableRow>
                     <TableHead className="w-[100px]">Image</TableHead>
                     <TableHead>Title</TableHead>
                     <TableHead className="w-[120px]">Languages</TableHead>
@@ -397,21 +398,22 @@ export default function BannerManagement() {
                   {banners.map((b) => (
                     <TableRow
                       key={b.id}
-                      className={`group ${b.isActive ? "bg-primary/5 border-l-4 border-primary" : ""}`}
+                      className={`group ${b.isActive ? "bg-primary/5 shadow-[inset_3px_0_0_var(--primary)] hover:bg-primary/10" : ""}`}
                     >
                       <TableCell>
-                        <div className="relative h-12 w-20 rounded-md overflow-hidden bg-muted">
+                        <div className="relative h-12 w-20 overflow-hidden rounded-lg bg-muted ring-1 ring-border">
                           <Image
                             src={b.photo}
                             alt={b.title}
                             fill
+                            sizes="80px"
                             className="object-cover"
                           />
                         </div>
                       </TableCell>
                       <TableCell>
                         <div>
-                          <p className="font-medium">{b.title}</p>
+                          <p className="max-w-[18rem] truncate font-medium text-foreground">{b.title}</p>
                           <p className="text-xs text-muted-foreground mt-0.5">
                             {b.short_title}
                           </p>
@@ -436,17 +438,7 @@ export default function BannerManagement() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        {b.isActive ? (
-                          <Badge className="gap-1 bg-green-100 text-green-700 hover:bg-green-100 border-green-200">
-                            <CheckCircle className="h-3 w-3" />
-                            Active
-                          </Badge>
-                        ) : (
-                          <Badge variant="secondary" className="gap-1">
-                            <XCircle className="h-3 w-3" />
-                            Inactive
-                          </Badge>
-                        )}
+                        <StatusBadge status={b.isActive ? "active" : "inactive"} />
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2">
@@ -456,7 +448,7 @@ export default function BannerManagement() {
                               size="sm"
                               onClick={() => handleActivateBanner(b.id)}
                               disabled={isActivating === b.id}
-                              className="gap-1 text-green-600 border-green-200 hover:bg-green-50 hover:text-green-700"
+                              className="border-emerald-200 text-emerald-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800"
                             >
                               {isActivating === b.id ? (
                                 <Loader2 className="h-3 w-3 animate-spin" />
@@ -468,17 +460,18 @@ export default function BannerManagement() {
                           )}
                           <Button
                             variant="outline"
-                            size="icon"
+                            size="icon-sm"
                             onClick={() => openEditModal(b)}
-                            className="h-8 w-8"
+                            aria-label="Edit banner"
                           >
                             <Pencil className="h-4 w-4" />
                           </Button>
                           <Button
-                            variant="outline"
-                            size="icon"
+                            variant="ghost"
+                            size="icon-sm"
                             onClick={() => setDeleteTargetId(b.id)}
-                            className="h-8 w-8 text-destructive hover:text-destructive"
+                            aria-label="Delete banner"
+                            className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>
@@ -491,23 +484,25 @@ export default function BannerManagement() {
             </div>
           )}
 
-          {meta && (
-            <PaginationBar
-              page={meta.page}
-              totalPages={meta.totalPages}
-              total={meta.total}
-              limit={meta.limit}
-              onPageChange={setPage}
-            />
+          {(meta || activeBanner) && (
+            <DataCardFooter>
+              {meta && (
+                <PaginationBar
+                  page={meta.page}
+                  totalPages={meta.totalPages}
+                  total={meta.total}
+                  limit={meta.limit}
+                  onPageChange={setPage}
+                />
+              )}
+              {activeBanner && (
+                <div className="pt-3 text-center text-xs text-muted-foreground">
+                  Currently showing active banner: <span className="font-medium text-foreground">{activeBanner.title}</span>
+                </div>
+              )}
+            </DataCardFooter>
           )}
-
-          {activeBanner && (
-            <div className="mt-4 text-xs text-muted-foreground text-center">
-              Currently showing active banner: <span className="font-medium">{activeBanner.title}</span>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      </DataCard>
 
       {/* EDIT MODAL */}
       <Dialog open={isEditModalOpen} onOpenChange={(open) => {

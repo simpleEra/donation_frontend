@@ -3,6 +3,7 @@
 import { Footer } from "@/components/Footer"
 import { Header } from "@/components/Header"
 import { useTranslation } from "@/lib/i18n/useTranslation"
+import { PageHero } from "@/components/PageHero"
 
 export default function PrivacyPage() {
   const { t, tArr } = useTranslation()
@@ -13,24 +14,23 @@ export default function PrivacyPage() {
     <>
       <Header />
       <main className="bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-          <h1 className="text-4xl font-bold text-foreground mb-8">{t('privacy.title')}</h1>
-
-          <div className="prose prose-sm max-w-none space-y-8 text-foreground/70">
+        <PageHero title={t('privacy.title')} />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div className="max-w-none space-y-10 text-[0.9375rem] leading-7 text-foreground/70 sm:text-base">
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">{t('privacy.introTitle')}</h2>
+              <h2 className="text-xl sm:text-2xl font-semibold text-foreground mb-3">{t('privacy.introTitle')}</h2>
               <p>{t('privacy.introBody')}</p>
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">{t('privacy.collectionTitle')}</h2>
+              <h2 className="text-xl sm:text-2xl font-semibold text-foreground mb-3">{t('privacy.collectionTitle')}</h2>
               <p>{t('privacy.collectionBody')}</p>
 
-              <h3 className="text-xl font-bold text-foreground mt-4 mb-2">{t('privacy.typesTitle')}</h3>
-              <ul className="list-disc list-inside space-y-2">
+              <h3 className="text-lg font-semibold text-foreground mt-5 mb-2">{t('privacy.typesTitle')}</h3>
+              <ul className="list-disc pl-5 marker:text-primary space-y-2">
                 <li>
                   <strong>{t('privacy.personalDataLabel')}:</strong> {t('privacy.personalDataIntro')}
-                  <ul className="list-disc list-inside ml-4 mt-2">
+                  <ul className="list-disc pl-5 marker:text-primary ml-4 mt-2">
                     {personalDataItems.map((item, idx) => (
                       <li key={idx}>{item}</li>
                     ))}
@@ -43,9 +43,9 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">{t('privacy.useTitle')}</h2>
+              <h2 className="text-xl sm:text-2xl font-semibold text-foreground mb-3">{t('privacy.useTitle')}</h2>
               <p>{t('privacy.useIntro')}</p>
-              <ul className="list-disc list-inside space-y-2">
+              <ul className="list-disc pl-5 marker:text-primary space-y-2">
                 {useItems.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
@@ -53,26 +53,26 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">{t('privacy.securityTitle')}</h2>
+              <h2 className="text-xl sm:text-2xl font-semibold text-foreground mb-3">{t('privacy.securityTitle')}</h2>
               <p>{t('privacy.securityBody')}</p>
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">{t('privacy.linksTitle')}</h2>
+              <h2 className="text-xl sm:text-2xl font-semibold text-foreground mb-3">{t('privacy.linksTitle')}</h2>
               <p>{t('privacy.linksBody')}</p>
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">{t('privacy.changesTitle')}</h2>
+              <h2 className="text-xl sm:text-2xl font-semibold text-foreground mb-3">{t('privacy.changesTitle')}</h2>
               <p>{t('privacy.changesBody')}</p>
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-foreground mb-4">{t('privacy.contactTitle')}</h2>
+              <h2 className="text-xl sm:text-2xl font-semibold text-foreground mb-3">{t('privacy.contactTitle')}</h2>
               <p>{t('privacy.contactBody')}</p>
             </section>
 
-            <p className="text-sm text-foreground/50 pt-8">{t('privacy.lastUpdated')}</p>
+            <p className="border-t border-border/60 pt-6 text-sm text-foreground/50">{t('privacy.lastUpdated')}</p>
           </div>
         </div>
       </main>

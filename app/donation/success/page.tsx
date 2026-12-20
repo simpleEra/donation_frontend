@@ -35,11 +35,11 @@ export default function DonationSuccessPage() {
   // 🔄 Loading state
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-green-50 to-emerald-50">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/10 via-background to-primary/5">
         <div className="text-center">
-          <Loader2 className="w-12 h-12 animate-spin text-green-600 mx-auto mb-4" />
-          <p className="text-gray-700">Confirming your donation...</p>
-          <p className="text-sm text-gray-500 mt-2">
+          <Loader2 className="w-10 h-10 animate-spin text-primary mx-auto mb-4" />
+          <p className="font-medium text-foreground">Confirming your donation...</p>
+          <p className="text-sm text-muted-foreground mt-1.5">
             Please wait while we verify your payment.
           </p>
         </div>
@@ -52,29 +52,29 @@ export default function DonationSuccessPage() {
     console.error('Confirmation error:', error);
 
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-red-50 to-rose-50 px-4">
-        <div className="max-w-md w-full bg-white rounded-2xl p-8 text-center shadow-lg">
-          <div className="w-20 h-20 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-6">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-rose-50 via-background to-background px-4">
+        <div className="max-w-md w-full bg-white rounded-3xl border border-border/70 p-8 sm:p-10 text-center shadow-xl shadow-black/5 animate-in fade-in-0 zoom-in-95 duration-500">
+          <div className="w-20 h-20 rounded-full bg-rose-100 ring-8 ring-rose-50 flex items-center justify-center mx-auto mb-6">
             <AlertCircle className="w-10 h-10 text-red-600" />
           </div>
 
-          <h1 className="text-2xl font-bold text-gray-900 mb-3">
+          <h1 className="text-2xl font-bold text-foreground mb-3">
             Verification Failed
           </h1>
 
-          <p className="text-gray-600 mb-2">
+          <p className="text-muted-foreground mb-2">
             We couldn't confirm your donation at this time.
           </p>
 
-          <p className="text-sm text-gray-500 mb-6">
+          <p className="text-sm text-muted-foreground mb-6">
             If the amount was deducted, contact support with session ID:
             <br />
-            <span className="font-mono text-xs break-all">
+            <span className="mt-2 inline-block rounded-lg bg-muted px-2.5 py-1 font-mono text-xs break-all text-foreground/80">
               {sessionId}
             </span>
           </p>
 
-          <Button asChild className="w-full">
+          <Button asChild size="lg" className="w-full">
             <Link href="/">Go to Homepage</Link>
           </Button>
         </div>
@@ -85,17 +85,17 @@ export default function DonationSuccessPage() {
   // ✅ Success state
   if (isSuccess) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-green-50 to-emerald-50 px-4">
-        <div className="max-w-md w-full bg-white rounded-2xl p-8 sm:p-12 text-center shadow-lg">
-          <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
-            <CheckCircle className="w-10 h-10 text-green-600" />
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/10 via-background to-primary/5 px-4">
+        <div className="max-w-md w-full bg-white rounded-3xl border border-border/70 p-8 sm:p-12 text-center shadow-xl shadow-primary/10 animate-in fade-in-0 zoom-in-95 duration-500">
+          <div className="w-20 h-20 rounded-full bg-primary/10 ring-8 ring-primary/5 flex items-center justify-center mx-auto mb-6">
+            <CheckCircle className="w-10 h-10 text-primary" />
           </div>
 
-          <h1 className="text-3xl font-bold text-gray-900 mb-3">
+          <h1 className="text-3xl font-bold text-foreground mb-3">
             Thank You! 🎉
           </h1>
 
-          <p className="text-lg text-gray-700 mb-2">
+          <p className="text-lg text-foreground/80 mb-2">
             Your donation has been successfully recorded.
           </p>
 
@@ -106,16 +106,16 @@ export default function DonationSuccessPage() {
             </p>
           )}
 
-          <p className="text-gray-500 mb-8">
+          <p className="text-muted-foreground mb-8">
             A confirmation email has been sent to your inbox.
           </p>
 
           <div className="space-y-3">
-            <Button asChild className="w-full bg-green-600 hover:bg-green-700">
+            <Button asChild size="lg" className="w-full">
               <Link href="/campaigns">Explore More Campaigns</Link>
             </Button>
 
-            <Button asChild variant="outline" className="w-full">
+            <Button asChild size="lg" variant="outline" className="w-full">
               <Link href="/">Go to Homepage</Link>
             </Button>
           </div>

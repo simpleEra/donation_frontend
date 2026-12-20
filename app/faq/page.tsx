@@ -51,29 +51,29 @@ export default function FaqPage() {
   return (
     <>
       <Header />
-      <main className="bg-gradient-to-b from-gray-50 via-white to-white">
+      <main className="bg-gradient-to-b from-muted/30 via-white to-white">
         {/* Hero */}
         <section className="relative overflow-hidden border-b border-primary/10 bg-gradient-to-br from-primary/10 via-primary/5 to-secondary/10">
-          <div className="absolute inset-0 bg-grid-black/[0.02] bg-[size:36px_36px]" aria-hidden />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(0_0_0/0.045)_1px,transparent_0)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 relative">
             <div className="text-center max-w-3xl mx-auto">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/70 backdrop-blur-sm border border-primary/20 text-sm font-semibold text-primary mb-6 shadow-sm">
                 <Sparkles className="w-3.5 h-3.5" />
                 {t('faq.heroBadge')}
               </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent leading-tight">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
                 {t('faq.heroTitle')}
               </h1>
               <p className="mt-5 text-lg text-foreground/70">{t('faq.heroSubtitle')}</p>
 
               {/* Search */}
               <div className="relative mt-8 max-w-xl mx-auto">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
                 <Input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={t('faq.searchPlaceholder')}
-                  className="pl-11 pr-11 h-12 rounded-full bg-white shadow-sm border-gray-200 focus:ring-primary/20"
+                  className="pl-11 pr-11 h-12 rounded-full bg-white shadow-sm border-border/80"
                 />
                 {query && (
                   <button
@@ -163,7 +163,7 @@ export default function FaqPage() {
                       <li
                         key={`${item.category}-${idx}`}
                         className={`rounded-2xl border bg-white transition-all overflow-hidden ${
-                          isOpen ? 'border-primary/40 shadow-md' : 'border-gray-200 hover:border-gray-300'
+                          isOpen ? 'border-primary/40 shadow-md shadow-primary/5' : 'border-border/70 hover:border-primary/25'
                         }`}
                       >
                         <button
@@ -194,7 +194,7 @@ export default function FaqPage() {
                           }`}
                         >
                           <div className="overflow-hidden">
-                            <div className="px-5 sm:px-6 pb-6 pt-0 pl-16 text-foreground/70 leading-relaxed">
+                            <div className="px-5 sm:px-6 pb-6 pt-0 sm:pl-16 text-foreground/70 leading-relaxed">
                               {item.answer}
                             </div>
                           </div>

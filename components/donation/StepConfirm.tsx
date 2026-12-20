@@ -33,14 +33,14 @@ export function StepConfirm({
   }
 
   return (
-    <div className="bg-white rounded-2xl p-8 sm:p-12 border border-border/50 space-y-8">
+    <div className="bg-white rounded-2xl p-6 sm:p-10 border border-border/70 shadow-sm space-y-8">
       <div>
-        <h1 className="text-4xl font-bold text-foreground mb-2">Confirm Your Donation</h1>
-        <p className="text-lg text-foreground/60">Please review your donation details</p>
+        <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Confirm Your Donation</h2>
+        <p className="text-base sm:text-lg text-foreground/60">Please review your donation details</p>
       </div>
 
       <div className="space-y-4">
-        <div className="p-6 rounded-xl bg-gradient-to-r from-primary/10 to-secondary/10 border border-border/50">
+        <div className="p-6 rounded-xl bg-gradient-to-r from-primary/10 to-primary/5 border border-border/50">
           <p className="text-sm text-foreground/60 mb-2">Donation Amount</p>
           <p className="text-4xl font-bold text-primary">{finalAmount.toLocaleString()}</p>
         </div>
@@ -61,7 +61,7 @@ export function StepConfirm({
             <div className="flex gap-4">
               {selectedCampaignData.image && (
                 <div className="flex-shrink-0 w-16 h-16 relative rounded-lg overflow-hidden bg-muted">
-                  <Image src={selectedCampaignData.image} alt={selectedCampaignData.title} fill className="object-cover" />
+                  <Image src={selectedCampaignData.image} alt={selectedCampaignData.title} fill sizes="96px" className="object-cover" />
                 </div>
               )}
               <div className="flex-1">
@@ -92,11 +92,11 @@ export function StepConfirm({
       </div>
 
       <div className="flex gap-3">
-        <Button onClick={onBack} variant="outline" size="lg" className="flex-1 rounded-lg h-12 font-semibold">
+        <Button onClick={onBack} variant="outline" size="lg" className="flex-1 rounded-xl h-12 font-semibold">
           Back
         </Button>
-        <Button onClick={onSubmit} size="lg" className="flex-1 bg-primary hover:bg-primary/90 rounded-lg h-12 font-semibold">
-          <Heart className="w-4 h-4 mr-2" />
+        <Button onClick={onSubmit} size="lg" className="flex-1 rounded-xl h-12 font-semibold">
+          <Heart className="w-4 h-4" />
           Confirm Donation
         </Button>
       </div>

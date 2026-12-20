@@ -3,13 +3,17 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader2, Pencil, Trash2, Plus, CheckCircle, Search } from "lucide-react";
+import { Building2, Loader2, Pencil, Trash2, Plus } from "lucide-react";
+import { PageHeader } from "@/components/dashboard/page-header";
+import { SearchInput } from "@/components/dashboard/search-input";
+import { StatusBadge } from "@/components/dashboard/status-badge";
+import { EmptyState } from "@/components/dashboard/empty-state";
+import { ConfirmDialog } from "@/components/dashboard/confirm-dialog";
+import { DataCard, DataCardFooter } from "@/components/dashboard/data-card";
 
 import {
   useCreateCharityMutation,
@@ -112,133 +116,128 @@ export default function CharityManagement() {
 
   if (isLoading) {
     return (
-      <div className="flex justify-center items-center h-96">
+      <div className="flex h-96 items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto py-8 px-4 md:px-6">
-      <Card className="border shadow-sm">
-        <CardHeader className="pb-4">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div>
-              <CardTitle className="text-2xl font-bold">Charity Management</CardTitle>
-              <p className="text-sm text-muted-foreground mt-1">
-                Create and manage charities. Each charity can be filled in multiple languages.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
-              <div className="relative">
-                <Search className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="Search charities…"
-                  className="pl-8 w-full sm:w-64"
-                  value={searchInput}
-                  onChange={(e) => setSearchInput(e.target.value)}
-                />
-              </div>
-              <Button className="gap-2" onClick={handleCreate}>
-                <Plus className="h-4 w-4" />
-                Create Charity
-              </Button>
-            </div>
-          </div>
-        </CardHeader>
+    <div className="space-y-6">
+      <PageHeader
+        title="Charity Management"
+        description="Create and manage charities. Each charity can be filled in multiple languages."
+        icon={Building2}
+        badge={meta ? `${meta.total} total` : undefined}
+        actions={
+          <>
+            <SearchInput
+              value={searchInput}
+              onChange={setSearchInput}
+              placeholder="Search charities…"
+            />
+            <Button className="shrink-0" onClick={handleCreate}>
+              <Plus className="size-4" />
+              Create Charity
+            </Button>
+          </>
+        }
+      />
 
-        <CardContent>
-          {charities.length === 0 ? (
-            <div className="text-center py-12">
-              <div className="text-muted-foreground mb-4">No charities found</div>
+      <DataCard>
+        {charities.length === 0 ? (
+          <EmptyState
+            icon={Building2}
+            title="No charities found"
+            description={search ? `No matches for "${search}".` : "Add a charity so donors can discover and contact it."}
+            action={
               <Button variant="outline" onClick={handleCreate}>
-                <Plus className="h-4 w-4 mr-2" />
+                <Plus className="size-4" />
                 Create your first charity
               </Button>
-            </div>
-          ) : (
-            <div className="rounded-md border overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow className="bg-muted/50">
-                    <TableHead className="w-[80px]">Logo</TableHead>
-                    <TableHead>Name</TableHead>
-                    <TableHead className="w-[120px]">Languages</TableHead>
-                    <TableHead className="w-[100px]">Verified</TableHead>
-                    <TableHead className="w-[160px] text-right">Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {charities.map((c: any) => (
-                    <TableRow key={c.id}>
-                      <TableCell>
+            }
+          />
+        ) : (
+          <Table className="min-w-[720px]">
+            <TableHeader>
+              <TableRow>
+                <TableHead>Charity</TableHead>
+                <TableHead className="w-[140px]">Languages</TableHead>
+                <TableHead className="w-[120px]">Verified</TableHead>
+                <TableHead className="w-[120px] text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {charities.map((c: any) => (
+                <TableRow key={c.id}>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      <div className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-muted ring-1 ring-border">
                         {c.logo && (
-                          <div className="relative h-10 w-10 rounded overflow-hidden bg-muted">
-                            <Image src={c.logo} alt={c.name} fill className="object-cover" />
-                          </div>
+                          <Image src={c.logo} alt={c.name} fill sizes="64px" className="object-cover" />
                         )}
-                      </TableCell>
-                      <TableCell>
-                        <p className="font-medium">{c.name}</p>
-                        <p className="text-xs text-muted-foreground line-clamp-1">{c.email}</p>
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex flex-wrap gap-1">
-                          {SUPPORTED_LANGS.map((lang: Lang) => {
-                            const has =
-                              lang === DEFAULT_LANG ||
-                              !!c.translations?.some((t: any) => t.lang === lang);
-                            return (
-                              <Badge
-                                key={lang}
-                                variant={has ? "default" : "outline"}
-                                className="text-[10px] px-1.5 py-0"
-                              >
-                                {lang.toUpperCase()}
-                              </Badge>
-                            );
-                          })}
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        {c.verified ? (
-                          <Badge className="gap-1 bg-green-100 text-green-700 hover:bg-green-100 border-green-200">
-                            <CheckCircle className="h-3 w-3" />
-                            Yes
+                      </div>
+                      <div className="min-w-0">
+                        <p className="max-w-[18rem] truncate font-medium text-foreground">{c.name}</p>
+                        <p className="max-w-[18rem] truncate text-xs text-muted-foreground">{c.email}</p>
+                      </div>
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex flex-wrap gap-1">
+                      {SUPPORTED_LANGS.map((lang: Lang) => {
+                        const has =
+                          lang === DEFAULT_LANG ||
+                          !!c.translations?.some((t: any) => t.lang === lang);
+                        return (
+                          <Badge
+                            key={lang}
+                            variant={has ? "default" : "outline"}
+                            className="px-1.5 py-0 text-[10px]"
+                          >
+                            {lang.toUpperCase()}
                           </Badge>
-                        ) : (
-                          <Badge variant="secondary">No</Badge>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex justify-end gap-2">
-                          <Button
-                            variant="outline"
-                            size="icon"
-                            onClick={() => handleEdit(c)}
-                            className="h-8 w-8"
-                          >
-                            <Pencil className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            variant="outline"
-                            size="icon"
-                            onClick={() => setDeleteTargetId(c.id)}
-                            disabled={isDeleting}
-                            className="h-8 w-8 text-destructive hover:text-destructive"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          )}
+                        );
+                      })}
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    {c.verified ? (
+                      <StatusBadge status="verified" label="Yes" tone="emerald" />
+                    ) : (
+                      <StatusBadge status="unverified" label="No" tone="slate" />
+                    )}
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <div className="flex justify-end gap-2">
+                      <Button
+                        variant="outline"
+                        size="icon-sm"
+                        onClick={() => handleEdit(c)}
+                        aria-label="Edit charity"
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        onClick={() => setDeleteTargetId(c.id)}
+                        disabled={isDeleting}
+                        aria-label="Delete charity"
+                        className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
 
-          {meta && (
+        {meta && (
+          <DataCardFooter>
             <PaginationBar
               page={meta.page}
               totalPages={meta.totalPages}
@@ -246,9 +245,9 @@ export default function CharityManagement() {
               limit={meta.limit}
               onPageChange={setPage}
             />
-          )}
-        </CardContent>
-      </Card>
+          </DataCardFooter>
+        )}
+      </DataCard>
 
       <CharityForm
         open={open}
@@ -261,39 +260,13 @@ export default function CharityManagement() {
         isLoading={saving}
       />
 
-      {deleteTargetId && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
-          onClick={() => setDeleteTargetId(null)}
-        >
-          <div
-            className="bg-white rounded-lg p-6 max-w-md w-full"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 className="text-lg font-semibold mb-2">Delete this charity?</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              This action cannot be undone.
-            </p>
-            <div className="flex justify-end gap-2">
-              <Button
-                variant="outline"
-                onClick={() => setDeleteTargetId(null)}
-                disabled={isDeleting}
-              >
-                Cancel
-              </Button>
-              <Button
-                variant="destructive"
-                onClick={handleDelete}
-                disabled={isDeleting}
-              >
-                {isDeleting && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
-                Delete
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={!!deleteTargetId}
+        onOpenChange={(o) => !o && setDeleteTargetId(null)}
+        title="Delete this charity?"
+        loading={isDeleting}
+        onConfirm={handleDelete}
+      />
     </div>
   );
 }
